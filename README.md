@@ -2,7 +2,7 @@
 
 经典桌游《璀璨宝石》(Splendor) 的网页 3D 重制版。纯前端、零依赖构建，浏览器打开即玩。
 
-> 本项目开发中，上线地址后续补充。
+**在线游玩 → https://upruil42-lgtm.github.io/splendor-3d/**
 
 ## 玩法
 
