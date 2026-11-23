@@ -18,6 +18,13 @@ import {
 } from './engine/rules.js';
 import { chooseAction, difficultyLabel } from './engine/ai.js';
 import { COLORS, GOLD, TOKEN_COLORS, COLOR_INFO, LEVEL_INFO } from './engine/cards.js';
+import {
+  RoomSession,
+  cloudAvailable,
+  getSavedName,
+  saveName,
+  getClientId,
+} from './net/online.js';
 
 const settings = {
   playerCount: 4,
@@ -32,6 +39,8 @@ const app = {
   busy: false,
   aiTimer: null,
   seed: 1,
+  // 联机状态：null = 单机模式
+  online: null, // { session, applied, phase, mySeat, starting }
 };
 
 const stage = createStage(document.getElementById('stage'));
@@ -47,6 +56,7 @@ function hintFor() {
   if (!g || g.over) return '对局已结束，可以点击右上角重新开局';
   const p = currentPlayer(g);
   if (!p.human) return `${p.name} 正在思考…`;
+  if (app.online && p.id !== app.online.mySeat) return `等待 ${p.name} 行动…`;
   if (g.phase === 'discard') return `手上超过 ${TOKEN_LIMIT} 枚代币，需要弃掉多余的`;
   if (g.phase === 'noble') return '满足多位贵族条件，请选择一位';
   if (app.pending) {
@@ -94,7 +104,7 @@ function refresh() {
   hud.renderLog(g);
 
   const p = currentPlayer(g);
-  const isHumanTurn = p.human && !g.over;
+  const isHumanTurn = p.human && !g.over && (!app.online || p.id === app.online.mySeat);
   const actions = [];
   const chips = [];
 
@@ -164,7 +174,7 @@ function handleChip(color) {
   const g = app.game;
   if (!g || g.over) return;
   const p = currentPlayer(g);
-  if (!p.human || g.phase !== 'action') return;
+  if (!p.human || (app.online && p.id !== app.online.mySeat) || g.phase !== 'action') return;
   if (!app.selection.tokens[color]) return;
   app.selection.tokens[color] = 0;
   refresh();
@@ -173,7 +183,10 @@ function handleChip(color) {
 function handleButton(id) {
   const g = app.game;
   if (!g) return;
-  if (id === 'restart') return newGame();
+  if (id === 'restart') {
+    if (app.online) return hostRestartOnline();
+    return newGame();
+  }
   if (id === 'cancel') {
     app.pending = null;
     refresh();
@@ -242,6 +255,10 @@ function hintsFor(action) {
 }
 
 function doAction(action) {
+  if (app.online) {
+    doOnlineAction(action);
+    return;
+  }
   const g = app.game;
   if (!g || app.busy) return;
   const hints = hintsFor(action);
@@ -262,14 +279,41 @@ function doAction(action) {
 }
 
 /* ================= AI ================= */
+function isMyControlled(g) {
+  // 当前席位是否由本客户端操作：单机=真人席位；联机=自己的席位或 AI 席位
+  if (!app.online) return currentPlayer(g).human;
+  const seat = currentPlayer(g).id;
+  if (seat === app.online.mySeat) return true;
+  const entry = (app.online.session.room.lobby || []).find((e) => e.seat === seat);
+  return !!(entry && entry.isAI);
+}
+
 function scheduleAI() {
   const g = app.game;
   clearTimeout(app.aiTimer);
   if (!g || g.over) return;
   const p = currentPlayer(g);
-  if (p.human) {
+  if (isMyControlled(g) && p.human) {
     if (g.phase === 'discard') showDiscardModal();
     else if (g.phase === 'noble') refresh();
+    return;
+  }
+  if (app.online) {
+    // 远程真人回合：等待云端动作，由轮询 tick 同步
+    if (p.human) {
+      refresh();
+      return;
+    }
+    // AI 席位：由任意在线客户端代跑（服务端乐观锁保证只有一个生效）
+    const delay = g.phase === 'action' ? settings.aiDelay : 420;
+    app.aiTimer = setTimeout(() => {
+      const g2 = app.game;
+      if (!g2 || g2.over || !app.online) return;
+      if (!isMyControlled(g2)) return scheduleAI();
+      const act = chooseAction(g2, settings.difficulty);
+      if (!act) return;
+      doOnlineAction(act);
+    }, delay);
     return;
   }
   const delay = g.phase === 'action' ? settings.aiDelay : 420;
@@ -414,7 +458,7 @@ function onClick(e) {
   const g = app.game;
   if (!g || g.over) return;
   const p = currentPlayer(g);
-  if (!p.human) return;
+  if (!p.human || (app.online && p.id !== app.online.mySeat)) return;
   if (g.phase === 'discard' || g.phase === 'noble') return;
   const hit = pickAt(e);
   const ud = hit && hit.object.userData;
@@ -584,6 +628,18 @@ function showDiscardModal() {
 }
 
 /* ================= 结算 / 规则 / 设置 ================= */
+function hostRestartOnline() {
+  const onl = app.online;
+  if (!onl) return;
+  if (!onl.session.isHost) {
+    hud.toast('等待房主重开对局…');
+    return;
+  }
+  onlineAction(async () => {
+    await onl.session.restart(); // status → lobby，轮询会把所有人带回等待室
+  });
+}
+
 function showResult() {
   const g = app.game;
   const rows = g.ranking
@@ -597,16 +653,26 @@ function showResult() {
     })
     .join('');
   const win = g.players[g.winner];
+  const iWon = app.online ? win.id === app.online.mySeat : win.human;
   hud.showModal(`
-    <h2>${win.human ? '你赢了' : win.name + ' 获胜'}</h2>
+    <h2>${iWon ? '你赢了' : win.name + ' 获胜'}</h2>
     <p class="sub">${g.endReason === 'score' ? `率先达到 ${WIN_SCORE} 分并补完本轮` : '长时间无人购卡，按当前分数结算'}</p>
     <div class="rank-list">${rows}</div>
     <div class="actions-right">
       <button class="btn ghost" id="mClose">查看桌面</button>
-      <button class="btn primary" id="mAgain">再来一局</button>
+      ${app.online
+        ? app.online.session.isHost
+          ? '<button class="btn primary" id="mAgain">再来一局</button>'
+          : '<span class="sub">等待房主重开…</span>'
+        : '<button class="btn primary" id="mAgain">再来一局</button>'}
     </div>`);
   document.getElementById('mClose').onclick = () => hud.closeModal();
-  document.getElementById('mAgain').onclick = () => newGame();
+  const again = document.getElementById('mAgain');
+  if (again)
+    again.onclick = () => {
+      if (app.online) hostRestartOnline();
+      else newGame();
+    };
 }
 
 function showRules() {
@@ -687,7 +753,378 @@ function showSettings() {
   };
 }
 
-/* ================= 开局 ================= */
+/* ================= 联机对战 =================
+   云端只存 seed + 动作列表 + 席位心跳；每个客户端用确定性引擎
+   本地重放出完全一致的对局。写操作全部走服务端事务函数（乐观锁）。 */
+
+function ensureOnline() {
+  if (!cloudAvailable()) {
+    hud.toast('离线版不支持联机，请访问在线版：splendor-3d.app.workbuddy.host');
+    return false;
+  }
+  return true;
+}
+
+function btnOnlineClick() {
+  if (!ensureOnline()) return;
+  if (app.online) {
+    showOnlineRoomInfo();
+    return;
+  }
+  showOnlinePanel();
+}
+
+function nameOrAsk(next) {
+  const saved = getSavedName();
+  if (saved) return next(saved);
+  hud.showModal(`
+    <h2>联机对战</h2>
+    <p>给自己起个名字，对手会看到它：</p>
+    <input id="onName" class="online-input" maxlength="8" placeholder="最多 8 个字" value="" />
+    <div class="actions-right">
+      <button class="btn ghost" id="mCancel">取消</button>
+      <button class="btn primary" id="mOk">确定</button>
+    </div>`);
+  const input = document.getElementById('onName');
+  input.focus();
+  const confirm = () => {
+    const name = (input.value || '').trim() || '商人';
+    saveName(name);
+    hud.closeModal();
+    next(name);
+  };
+  document.getElementById('mOk').onclick = confirm;
+  document.getElementById('mCancel').onclick = () => hud.closeModal();
+  input.onkeydown = (e) => {
+    if (e.key === 'Enter') confirm();
+  };
+}
+
+function showOnlinePanel() {
+  nameOrAsk(() => {
+    hud.showModal(`
+      <h2>联机对战</h2>
+      <p class="sub">与好友同桌博弈；空座位自动由电脑补齐。</p>
+      <div class="setting-row"><span class="label">对局人数<small>不足的人数由 AI 补位</small></span>
+        <div class="seg" id="onCount">
+          <button data-v="2">2 人</button><button data-v="3">3 人</button><button data-v="4" class="on">4 人</button>
+        </div>
+      </div>
+      <div class="online-menu">
+        <button class="btn primary big" id="onCreate">🎯 创建房间</button>
+        <button class="btn big" id="onJoin">🔑 房号加入</button>
+        <button class="btn big" id="onMatch">⚡ 快速匹配</button>
+      </div>
+      <div class="sub" id="onErr" style="color:#e8806f;min-height:18px"></div>
+      <div class="actions-right"><button class="btn ghost" id="mClose">关闭</button></div>`);
+    let count = 4;
+    hud.dom.overlay.querySelectorAll('#onCount button').forEach((b) => {
+      b.onclick = () => {
+        count = Number(b.dataset.v);
+        hud.dom.overlay.querySelectorAll('#onCount button').forEach((x) => x.classList.toggle('on', x === b));
+      };
+    });
+    document.getElementById('mClose').onclick = () => hud.closeModal();
+    document.getElementById('onCreate').onclick = () =>
+      onlineAction(async (name) => {
+        const session = new RoomSession();
+        const room = await session.create({ name, maxPlayers: count, mode: 'friends' });
+        enterWaitingRoom(session, room);
+      });
+    document.getElementById('onJoin').onclick = () => showJoinPanel();
+    document.getElementById('onMatch').onclick = () =>
+      onlineAction(async (name) => {
+        hud.toast('正在寻找对手…');
+        const session = new RoomSession();
+        const room = await session.quickMatch({ name, maxPlayers: count });
+        enterWaitingRoom(session, room);
+      });
+  });
+}
+
+function showJoinPanel() {
+  hud.showModal(`
+    <h2>房号加入</h2>
+    <p>输入好友分享的 4 位房号：</p>
+    <input id="onCode" class="online-input code" maxlength="4" placeholder="如 7F2A" style="text-transform:uppercase" />
+    <div class="sub" id="onErr" style="color:#e8806f;min-height:18px"></div>
+    <div class="actions-right">
+      <button class="btn ghost" id="mBack">返回</button>
+      <button class="btn primary" id="mOk">加入</button>
+    </div>`);
+  const input = document.getElementById('onCode');
+  input.focus();
+  const join = async () => {
+    const code = (input.value || '').trim().toUpperCase();
+    if (code.length !== 4) return;
+    try {
+      const session = new RoomSession();
+      const room = await session.join(code, getSavedName());
+      hud.closeModal();
+      enterWaitingRoom(session, room);
+    } catch (e) {
+      const msg = { room_not_found: '房间不存在或已解散', room_full: '房间已满', game_already_started: '对局已开始' }[e.code] || e.message;
+      document.getElementById('onErr').textContent = msg;
+    }
+  };
+  document.getElementById('mOk').onclick = join;
+  document.getElementById('mBack').onclick = () => showOnlinePanel();
+  input.onkeydown = (e) => {
+    if (e.key === 'Enter') join();
+  };
+}
+
+// 统一处理联机操作报错 + loading 状态
+function onlineAction(fn) {
+  (async () => {
+    try {
+      await fn(getSavedName());
+    } catch (e) {
+      hud.closeModal();
+      hud.toast('联机失败：' + (e.message || '未知错误'));
+    }
+  })();
+}
+
+/* ---------- 等待室 ---------- */
+function enterWaitingRoom(session, room) {
+  hud.closeModal();
+  app.online = { session, applied: 0, phase: 'lobby', mySeat: room.lobby.find((e) => e.clientId === getClientId())?.seat ?? -1 };
+  session.startPolling((row, via) => onOnlineTick(row, via));
+  renderWaitingRoom();
+}
+
+function renderWaitingRoom() {
+  const onl = app.online;
+  if (!onl || onl.phase !== 'lobby') return;
+  const room = onl.session.room;
+  if (!room) return;
+  const lobby = room.lobby.slice().sort((a, b) => a.seat - b.seat);
+  const mine = onl.session.isHost;
+  const shareUrl = `${location.origin}${location.pathname}?room=${room.code}`;
+  const seats = [];
+  for (let i = 0; i < room.max_players; i++) {
+    const e = lobby[i];
+    seats.push(
+      e
+        ? `<div class="seat-row ${e.clientId === getClientId() ? 'me' : ''}">
+             <span class="seat-no">${i + 1} 号座</span>
+             <span class="seat-name">${escapeHtml(e.name)}${e.clientId === getClientId() ? '（你）' : ''}${i === 0 ? ' · 房主' : ''}</span>
+             <span class="seat-tag ${e.isAI ? 'ai' : 'ok'}">${e.isAI ? 'AI 接管' : '在线'}</span>
+           </div>`
+        : `<div class="seat-row empty"><span class="seat-no">${i + 1} 号座</span><span class="seat-name">等待加入…</span><span class="seat-tag ai">AI 补位</span></div>`
+    );
+  }
+  hud.showModal(`
+    <h2>房间 ${room.code}</h2>
+    <p class="sub">把房号或链接发给好友：${escapeHtml(shareUrl)}</p>
+    <div class="online-seats">${seats.join('')}</div>
+    <div class="sub">开始后，空座位自动由电脑补齐。</div>
+    <div class="actions-right">
+      <button class="btn ghost" id="wLeave">离开房间</button>
+      ${mine ? '<button class="btn primary" id="wStart">开始游戏</button>' : '<span class="sub">等待房主开始…</span>'}
+    </div>`);
+  document.getElementById('wLeave').onclick = () => leaveOnline();
+  if (mine) {
+    document.getElementById('wStart').onclick = () =>
+      onlineAction(async () => {
+        await onl.session.start();
+        // 开局后由轮询 tick 统一进入对局
+      });
+  }
+}
+
+/* ---------- 对局同步 ---------- */
+function replayFromRoom(room) {
+  const lobby = room.lobby.slice().sort((a, b) => a.seat - b.seat);
+  const names = [];
+  for (let i = 0; i < room.max_players; i++) {
+    const e = lobby[i];
+    names.push(e ? e.name : `电脑 ${i}`);
+  }
+  const g = createGame({ playerCount: room.max_players, seed: Number(room.seed) || 1, humanSeats: [], names });
+  // 有 clientId 的是真人席位
+  for (const e of room.lobby) {
+    if (e.clientId) g.players[e.seat].human = true;
+  }
+  for (const act of room.actions || []) {
+    const res = applyAction(g, act);
+    if (!res.ok) console.warn('重放动作被拒', act, res.error);
+  }
+  return g;
+}
+
+function setupOnlineGame(room) {
+  const onl = app.online;
+  onl.phase = 'playing';
+  onl.applied = (room.actions || []).length;
+  onl.mySeat = onl.session.myEntry ? onl.session.myEntry.seat : -1;
+  hud.closeModal();
+  clearTimeout(app.aiTimer);
+  app.selection = { tokens: {} };
+  app.pending = null;
+  app.busy = false;
+  discardPick = null;
+  app.game = replayFromRoom(room);
+  board.dispose();
+  board.buildStatic(app.game);
+  board.sync(app.game);
+  hud.logCount = 0;
+  hud.dom.log.innerHTML = '';
+  hud.buildPlayers(app.game);
+  refresh();
+  scheduleAI();
+}
+
+function onOnlineTick(row, via) {
+  const onl = app.online;
+  if (!onl) return;
+  if (onl.phase === 'lobby') {
+    // 房间被解散 / 自己被移出
+    if (!row || !row.lobby) {
+      hud.toast('房间已解散');
+      return leaveOnline();
+    }
+    if (row.status === 'playing') {
+      setupOnlineGame(row);
+      return;
+    }
+    // 只在版本变化时重绘等待室，避免重绘丢输入
+    const key = row.lobby_version + ':' + row.status;
+    if (key !== onl.waitKey) {
+      onl.waitKey = key;
+      renderWaitingRoom();
+    }
+    return;
+  }
+
+  // playing 阶段
+  if (row.status === 'lobby') {
+    // 房主重开 → 回等待室
+    onl.phase = 'lobby';
+    app.game = null;
+    onl.waitKey = '';
+    renderWaitingRoom();
+    return;
+  }
+
+  const cloudN = (row.actions || []).length;
+  if (cloudN < onl.applied) {
+    // 动作列表被重置 → 全量重建
+    setupOnlineGame(row);
+    return;
+  }
+  if (cloudN > onl.applied) {
+    const myTurnBefore = app.game && currentPlayer(app.game).id === onl.mySeat;
+    for (let i = onl.applied; i < cloudN; i++) {
+      const res = applyAction(app.game, row.actions[i]);
+      onl.applied = i + 1;
+      if (!res.ok) {
+        console.warn('远程动作被拒', row.actions[i], res.error);
+      }
+    }
+    board.sync(app.game);
+    refresh();
+    if (app.game.over) {
+      setTimeout(showResult, 900);
+      return;
+    }
+    // 若轮到 AI 且不是我触发，交给 scheduleAI（乐观锁保证只有一个生效）
+    scheduleAI();
+    void myTurnBefore;
+  } else {
+    // 心跳由 session 定时处理；对局中席位变化（AI 接管）也刷新玩家栏
+    refresh();
+  }
+}
+
+function resyncOnline() {
+  const onl = app.online;
+  if (!onl) return;
+  onl.session
+    .fetchRoom()
+    .then((row) => {
+      if (row) onOnlineTick(row, 'resync');
+    })
+    .catch(() => {});
+}
+
+function doOnlineAction(action) {
+  const onl = app.online;
+  const g = app.game;
+  if (!g || app.busy || !onl) return false;
+  const hints = hintsFor(action);
+  const expected = onl.applied;
+  const res = applyAction(g, action);
+  if (!res.ok) {
+    refresh();
+    return true;
+  }
+  onl.applied = expected + 1;
+  app.selection.tokens = {};
+  board.sync(g, hints);
+  refresh();
+  onl.session
+    .submitAction(action, expected)
+    .then((r) => {
+      if (!r || r.ok === false) resyncOnline(); // 乐观锁冲突或掉线 → 以云端为准
+    })
+    .catch(() => resyncOnline());
+  if (g.over) {
+    setTimeout(showResult, 900);
+    return true;
+  }
+  scheduleAI();
+  return true;
+}
+
+function leaveOnline() {
+  const onl = app.online;
+  hud.closeModal();
+  if (onl) {
+    onl.session.leave();
+  }
+  app.online = null;
+  newGame();
+}
+
+function showOnlineRoomInfo() {
+  const onl = app.online;
+  const room = onl.session.room;
+  if (!room) return;
+  if (onl.phase === 'lobby') {
+    renderWaitingRoom();
+    return;
+  }
+  const entries = room.lobby.slice().sort((a, b) => a.seat - b.seat);
+  hud.showModal(`
+    <h2>联机中 · 房间 ${room.code}</h2>
+    <div class="online-seats">
+      ${entries
+        .map(
+          (e) =>
+            `<div class="seat-row ${e.clientId === getClientId() ? 'me' : ''}">
+              <span class="seat-no">${e.seat + 1} 号座</span>
+              <span class="seat-name">${escapeHtml(e.name)}${e.clientId === getClientId() ? '（你）' : ''}</span>
+              <span class="seat-tag ${e.isAI ? 'ai' : 'ok'}">${e.isAI ? 'AI' : '真人'}</span>
+            </div>`
+        )
+        .join('')}
+    </div>
+    <div class="sub">中途关闭页面后，你的席位会交给 AI 托管；用原链接可重新加入继续对局。</div>
+    <div class="actions-right">
+      <button class="btn ghost" id="mClose">返回对局</button>
+      <button class="btn primary" id="mLeave">退出房间</button>
+    </div>`);
+  document.getElementById('mClose').onclick = () => hud.closeModal();
+  document.getElementById('mLeave').onclick = () => leaveOnline();
+}
+
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+
+
 function newGame() {
   hud.closeModal();
   clearTimeout(app.aiTimer);
@@ -715,7 +1152,34 @@ function newGame() {
 
 document.getElementById('btnRules').onclick = showRules;
 document.getElementById('btnSettings').onclick = showSettings;
-document.getElementById('btnRestart').onclick = () => newGame();
+document.getElementById('btnRestart').onclick = () => (app.online ? hostRestartOnline() : newGame());
+/* 云服务接口有 Origin 白名单：非联机域名（GitHub Pages / VibeHub / file://）直接隐藏联机入口 */
+const ONLINE_HOSTS = ['splendor-3d.app.workbuddy.host', 'localhost', '127.0.0.1'];
+const onlineSupported = ONLINE_HOSTS.includes(location.hostname);
+if (!onlineSupported) document.getElementById('btnOnline').classList.add('hidden');
+else document.getElementById('btnOnline').onclick = btnOnlineClick;
+
+/* URL 直达房间：?room=XXXX 时自动进入加入流程 */
+function autoJoinFromUrl() {
+  const m = /[?&]room=([A-Za-z0-9]{4})/.exec(location.search);
+  if (!m) return;
+  if (!ensureOnline()) return;
+  const code = m[1].toUpperCase();
+  nameOrAsk((name) => {
+    onlineAction(async () => {
+      try {
+        const session = new RoomSession();
+        const room = await session.join(code, name);
+        enterWaitingRoom(session, room);
+      } catch (err) {
+        const msg =
+          { room_not_found: '房间不存在或已解散', room_full: '房间已满', game_already_started: '对局已开始，无法中途加入' }[err.code] ||
+          err.message;
+        hud.toast(msg);
+      }
+    });
+  });
+}
 
 /* ================= 横屏 / 全屏 =================
    手机上的目标形态是「横屏全屏」。浏览器不允许网页凭空旋转屏幕，
@@ -825,6 +1289,7 @@ window.__splendor = {
   board,
   stage,
   settings,
+  online: () => app.online,
   doAction: (a) => doAction(a),
   aiChoose: (s) => chooseAction(s, settings.difficulty),
   newGame,
@@ -874,3 +1339,4 @@ window.addEventListener('resize', () => stage.resize());
 newGame();
 requestAnimationFrame(frame);
 setTimeout(() => hud.hideLoading(), 420);
+setTimeout(autoJoinFromUrl, 600);

@@ -65,6 +65,7 @@
     <div class="tools">
       <button class="btn ghost" id="btnRules">规则</button>
       <button class="btn ghost" id="btnSettings">设置</button>
+      <button class="btn ghost" id="btnOnline">联机</button>
       <button class="btn ghost hidden" id="btnFull">全屏</button>
       <button class="btn primary" id="btnRestart">重新开局</button>
     </div>
@@ -110,6 +111,8 @@
     </div>
   </div>
 </div>
+<!-- 联机云服务 SDK（CDN 全局形式；离线单文件版无网络时联机入口自动禁用） -->
+<script src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-cloud-sdk@dev/lib/index.global.js"></script>
 <script type="module" src="./src/main.js"></script>
 </body>
 </html>
