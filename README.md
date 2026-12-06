@@ -13,6 +13,13 @@
 - 购买卡牌：费用可用宝石支付，发展卡提供永久折扣
 - 贵族到访：满足条件自动获得，额外 3 分
 - 手机横屏体验最佳，竖屏会提示旋转
+- 两种形态：**在线联机版**（好友房 / 匹配池 / 缺位 AI 补位，仅在 WorkBuddy 域名开放）与**单机人机版**（本仓库 GitHub Pages 即为单机版）
+
+## 运行方式
+
+1. **在线试玩（单机）** → https://upruil42-lgtm.github.io/splendor-3d/
+2. **WorkBuddy 联机版** → https://splendor-3d.app.workbuddy.host/?sharecode=42GHO5PON7 （需带 sharecode）
+3. **离线单文件** → 双击 `璀璨宝石-单文件离线版.html`，无需服务器、无需联网
 
 ## 技术栈
 
@@ -36,9 +43,17 @@ src/render/scene.js   舞台、光照、相机取景
 src/render/board.js   牌桌布局与对象动画
 src/render/textures.js 程序化贴图
 src/ui/hud.js         HUD 渲染
+src/net/online.js     联机网络层（云端只存 seed + actions，客户端确定性重放）
 vendor/               three.js 本地化（免 CDN）
 icons/                PWA 图标
+server.mjs            零依赖静态服务器
+package.json          项目元信息
+璀璨宝石-单文件离线版.html  双击即开的离线版（全部资源内嵌）
 ```
+
+联机功能说明：`src/net/online.js` 的 `publishableKey` 已改为占位符 `YOUR_PUBLISHABLE_KEY`，
+如需自建联机服务，请先开通云开发后填入自己的 key。GitHub Pages 域名不在联机白名单内，
+因此公开站点上联机按钮默认隐藏——这是预期行为，不影响单机对战。
 
 ## 本地运行
 

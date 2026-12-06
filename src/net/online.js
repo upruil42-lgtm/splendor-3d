@@ -6,7 +6,7 @@
 
 const PUBLIC_CONFIG = {
   endpoint: 'https://splendor-3d.app.workbuddy.host',
-  publishableKey: 'wbpk_Xn78HWhauVQRb5jF41r1HZ_OyJcUmhTL2T48DKYRzwucVDkDcGvke7u',
+  publishableKey: 'YOUR_PUBLISHABLE_KEY', // 自行开通云开发后填入；Pages 域名下联机按钮默认隐藏
 };
 
 const HEARTBEAT_MS = 5000;

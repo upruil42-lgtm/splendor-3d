@@ -1,0 +1,11 @@
+{
+  "name": "splendor-3d",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "three.js 网页版璀璨宝石（人机对战）",
+  "scripts": {
+    "test": "node tests/sim.mjs",
+    "serve": "node server.mjs"
+  }
+}
