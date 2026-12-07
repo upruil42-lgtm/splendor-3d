@@ -1314,10 +1314,17 @@ window.__splendor = {
 /* ================= 渲染循环 ================= */
 let last = performance.now();
 let running = true;
+let lastTavernTick = 0;
 function frame(now) {
   const dt = Math.min((now - last) / 1000, 0.05);
   last = now;
   if (running) {
+    // 壁炉/烛火轻微呼吸：桌面端低频刷新（约 3fps），移动端静置不额外渲染
+    if (stage.tavern && !IS_TOUCH && now - lastTavernTick > 320) {
+      lastTavernTick = now;
+      stage.tavern.update(stage.clock.getElapsedTime());
+      stage.needsRender = true;
+    }
     const camMoved = stage.controls.update();
     const boardMoved = board.update(dt);
     if (camMoved || boardMoved || stage.needsRender) {

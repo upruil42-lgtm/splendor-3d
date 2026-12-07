@@ -2,6 +2,7 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/OrbitControls.js';
 import { makeTableTexture, makeWoodTexture, setMaxAnisotropy } from './textures.js';
+import { createTavern } from './tavern.js';
 
 function makeEnvTexture() {
   const c = document.createElement('canvas');
@@ -37,21 +38,21 @@ function makeEnvTexture() {
 
 export function createStage(container) {
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
-  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const dpr = Math.min(window.devicePixelRatio || 1, 1.75);
   renderer.setPixelRatio(dpr);
   renderer.setSize(container.clientWidth, container.clientHeight);
   renderer.setClearColor(0x000000, 0);
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.08;
+  renderer.toneMappingExposure = 1.06;
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   container.appendChild(renderer.domElement);
   // 卡牌是平铺在桌面上看的（斜视角），各向异性过滤开到设备上限，卡面数字才不会糊
   setMaxAnisotropy(renderer.capabilities.getMaxAnisotropy());
 
   const scene = new THREE.Scene();
-  scene.fog = new THREE.Fog(0x0d1a17, 26, 46);
+  scene.fog = new THREE.Fog(0x1a140f, 24, 46);
 
   const pmrem = new THREE.PMREMGenerator(renderer);
   const envTex = makeEnvTexture();
@@ -75,13 +76,13 @@ export function createStage(container) {
   controls.zoomSpeed = 0.7;
   controls.update();
 
-  const hemi = new THREE.HemisphereLight(0xfff2dc, 0x11261f, 0.62);
+  const hemi = new THREE.HemisphereLight(0xffe6bd, 0x1a1109, 0.56);
   scene.add(hemi);
 
-  const key = new THREE.DirectionalLight(0xfff3dd, 2.05);
+  const key = new THREE.DirectionalLight(0xfff1d6, 1.62);
   key.position.set(6.5, 14, 7.5);
   key.castShadow = true;
-  key.shadow.mapSize.set(1024, 1024);
+  key.shadow.mapSize.set(512, 512);
   key.shadow.camera.near = 2;
   key.shadow.camera.far = 40;
   key.shadow.camera.left = -12.5;
@@ -92,11 +93,11 @@ export function createStage(container) {
   key.shadow.normalBias = 0.02;
   scene.add(key);
 
-  const fill = new THREE.DirectionalLight(0xa9c8ff, 0.5);
+  const fill = new THREE.DirectionalLight(0xa9c8ff, 0.56);
   fill.position.set(-8, 9, -7);
   scene.add(fill);
 
-  const rim = new THREE.DirectionalLight(0xffc98a, 0.35);
+  const rim = new THREE.DirectionalLight(0xffc98a, 0.42);
   rim.position.set(-2, 4, -9);
   scene.add(rim);
 
@@ -134,6 +135,9 @@ export function createStage(container) {
   base.position.y = -1.35;
   scene.add(base);
 
+  // 酒馆环境：地板 / 墙 / 壁炉 / 酒桶 / 烛光。桌台之外的一切都在这里。
+  const tavern = createTavern(scene);
+
   const clock = new THREE.Clock();
 
   // ---- 自适应取景：把牌桌投影到屏幕，二分反解机位距离 ----
@@ -141,7 +145,10 @@ export function createStage(container) {
   // 这里直接量投影包围盒，二分找到「刚好完整入镜」的距离，手机竖屏 / 横屏 / 宽屏都成立。
   // 取景圈收到 7.16：座位外移后牌垫光晕最远角约 7.08，全部内容都在圈内，
   // 而木桌沿（7.54）只留部分入镜 —— 桌沿不占画面，卡面尽量大。
-  const FIT_RADIUS = 7.16;
+  // 取景圈随宽高比自适应：竖屏高，露出一整圈酒馆（壁炉/挂毯/酒桶）；
+  // 横屏矮，收紧到只看桌沿外一点地板，保证卡牌在矮屏上仍然够大。
+  const fitRadiusFor = (w, h) => (h > w * 1.05 ? 9.2 : w > h * 1.5 ? 8.0 : 8.6);
+  let fitRadius = 9.2;
   const BASE_DIST = 16.45; // 桌面端调好的默认机位：宽屏下不会比它更近
   const SAFE = 0.985; // 归一化坐标下留 1.5% 边距，避免桌沿贴边被裁
 
@@ -154,8 +161,8 @@ export function createStage(container) {
     let k = 0;
     for (let i = 0; i < 48; i++) {
       const a = (i / 48) * Math.PI * 2;
-      const sx = Math.sin(a) * FIT_RADIUS;
-      const sz = Math.cos(a) * FIT_RADIUS;
+      const sx = Math.sin(a) * fitRadius;
+      const sz = Math.cos(a) * fitRadius;
       // 桌沿平面与筹码高度各取一圈，纵向都不能出界
       for (let j = 0; j < 2; j++) {
         _fitPt.set(sx, j * 0.55, sz).project(camera);
@@ -175,6 +182,7 @@ export function createStage(container) {
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
     renderer.setSize(w, h);
+    fitRadius = fitRadiusFor(w, h);
 
     // 保持用户当前的观察方向，只调距离
     _fitDir.copy(camera.position).sub(controls.target);
@@ -226,6 +234,7 @@ export function createStage(container) {
     resize: fitCamera,
     felt,
     key,
+    tavern,
   };
 
   // 按需渲染：相机动了才需要重绘（对象动画与悬停由各自回调置位）
