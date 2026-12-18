@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<title>实验七 沉浸式交互动画场景 · 璀璨宝石 3D</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #0b1018; }
+  #cv { position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: crosshair; }
+  #hud { position: absolute; left: 14px; top: 14px; width: 330px; max-height: calc(100% - 28px);
+    background: rgba(10,16,26,.88); border: 1px solid #24334a; border-radius: 10px; color: #cfe0f5;
+    font: 12px/1.55 "Cascadia Mono", Consolas, "Microsoft YaHei", monospace; overflow: auto;
+    backdrop-filter: blur(6px); box-shadow: 0 10px 30px rgba(0,0,0,.45); padding: 9px 12px 10px; }
+  #hud b { color: #eaf3ff; font-size: 13px; }
+  .row { display: flex; justify-content: space-between; gap: 8px; padding: 1px 0; }
+  .row .k { color: #7f95b3; white-space: nowrap; }
+  .row .v { color: #9ee7ff; text-align: right; }
+  .row.hi .v { color: #ffd479; }
+  .sec { margin: 7px 0 3px; padding-top: 5px; border-top: 1px dashed #24334a; color: #6f88a8; font-size: 11px; }
+  #cross { position: absolute; left: 50%; top: 50%; width: 18px; height: 18px; margin: -9px 0 0 -9px;
+    border: 1px solid rgba(255,255,255,.55); border-radius: 50%; pointer-events: none; }
+  #cross::before, #cross::after { content: ''; position: absolute; background: rgba(255,255,255,.55); }
+  #cross::before { left: 8px; top: -5px; width: 1px; height: 26px; }
+  #cross::after { top: 8px; left: -5px; height: 1px; width: 26px; }
+  #tips { position: absolute; right: 14px; top: 14px; width: 320px; background: rgba(10,16,26,.88);
+    border: 1px solid #24334a; border-radius: 10px; color: #dbe9f7; font: 12px/1.6 "Microsoft YaHei", sans-serif; padding: 10px 12px; }
+  #tips b { color: #ffd479; }
+  #info { position: absolute; right: 14px; bottom: 14px; width: 320px; min-height: 92px; background: rgba(10,16,26,.9);
+    border: 1px solid #3b5876; border-radius: 10px; color: #dbe9f7; font: 12px/1.6 "Microsoft YaHei", sans-serif; padding: 10px 12px; display: none; }
+  #info h3 { margin: 0 0 4px; font-size: 15px; color: #ffd479; }
+  #bar { position: absolute; left: 14px; bottom: 14px; display: flex; gap: 6px; }
+  #bar button { background: rgba(10,16,26,.9); color: #9ee7ff; border: 1px solid #35506f; border-radius: 8px;
+    padding: 7px 11px; font: 12px "Microsoft YaHei", sans-serif; cursor: pointer; }
+  #bar button.on { background: #6fc3ff; color: #0b1018; border-color: #6fc3ff; font-weight: 700; }
+</style>
+<script type="importmap">
+{ "imports": { "three": "../vendor/three.module.js" } }
+</script>
+</head>
+<body>
+<canvas id="cv"></canvas>
+<div id="cross"></div>
+<div id="hud"><b>实验七 · 沉浸式交互动画场景</b><div id="hudbody"></div></div>
+<div id="tips"><b>操作：</b>WASD 移动，鼠标拖动环视，空格跳跃；准星对准展台后单击查看信息。<br>
+<b>反馈：</b>悬停高亮 / 选中粒子 / 宝箱关键帧动画 / 轻量辉光后处理。</div>
+<div id="info"></div>
+<div id="bar">
+  <button id="bPost" class="on">后处理：开</button>
+  <button id="bPause">暂停</button>
+  <button id="bReduce">降低动态</button>
+  <button id="bReset">重置</button>
+</div>
+<script type="module">
+import * as THREE from 'three';
+
+const cv = document.getElementById('cv');
+const hudBody = document.getElementById('hudbody');
+const infoBox = document.getElementById('info');
+const W = () => window.innerWidth, H = () => window.innerHeight;
+const errs = [];
+window.addEventListener('error', e => errs.push(String(e.message)));
+
+const renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: true, powerPreference: 'high-performance' });
+renderer.setPixelRatio(1);
+renderer.setSize(W(), H(), false);
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.85;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x14100c);
+scene.fog = new THREE.Fog(0x14100c, 14, 30);
+const camera = new THREE.PerspectiveCamera(62, W()/H(), 0.1, 100);
+camera.position.set(0, 1.6, 4.8);
+
+scene.add(new THREE.HemisphereLight(0xffe2b8, 0x2a1e12, 1.8));
+const key = new THREE.DirectionalLight(0xffd9a0, 2.8);
+key.position.set(4, 9, 5);
+key.castShadow = true;
+key.shadow.mapSize.set(512,512);
+key.shadow.camera.left = -12; key.shadow.camera.right = 12;
+key.shadow.camera.top = 12; key.shadow.camera.bottom = -12;
+scene.add(key);
+const fire = new THREE.PointLight(0xff8a3c, 18, 14, 2);
+fire.position.set(-7.6, 2.6, -6.4);
+scene.add(fire);
+
+// ---------- 静态场景 ----------
+const floorMat = new THREE.MeshStandardMaterial({ color: 0x4b3524, roughness: 0.9 });
+const floor = new THREE.Mesh(new THREE.PlaneGeometry(20,20), floorMat);
+floor.rotation.x = -Math.PI/2; floor.receiveShadow = true; scene.add(floor);
+const grid = new THREE.GridHelper(20, 20, 0x6b4a2f, 0x3a2a1c);
+grid.position.y = 0.01; scene.add(grid);
+for (const [x,z,rot,len] of [[0,-9.8,0,20],[-9.8,0,Math.PI/2,20],[9.8,0,Math.PI/2,20],[0,9.8,0,20]]) {
+  const wall = new THREE.Mesh(new THREE.BoxGeometry(len, 4.2, 0.3),
+    new THREE.MeshStandardMaterial({ color: 0x51463b, roughness: 0.95 }));
+  wall.position.set(x, 2.1, z); wall.rotation.y = rot; wall.receiveShadow = true; scene.add(wall);
+}
+const table = new THREE.Mesh(new THREE.CylinderGeometry(3.1, 3.1, 0.22, 48),
+  new THREE.MeshStandardMaterial({ color: 0x155a45, roughness: 0.78 }));
+table.position.y = 0.85; table.receiveShadow = true; scene.add(table);
+for (let i=0;i<6;i++) {
+  const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.16,0.22,0.85,12),
+    new THREE.MeshStandardMaterial({ color: 0x3a2418, roughness: 0.9 }));
+  const a = i/6*Math.PI*2;
+  leg.position.set(Math.cos(a)*2.35, 0.42, Math.sin(a)*2.35);
+  scene.add(leg);
+}
+
+// 壁炉（火光来源）
+const hearth = new THREE.Mesh(new THREE.BoxGeometry(3.2, 2.6, 0.7),
+  new THREE.MeshStandardMaterial({ color: 0x3c342c, roughness: 1 }));
+hearth.position.set(-7.6, 1.3, -9.35); scene.add(hearth);
+const flameMat = new THREE.MeshBasicMaterial({ color: 0xff8a3c, transparent: true, opacity: 0.85, blending: THREE.AdditiveBlending, depthWrite: false });
+const flames = [];
+for (let i=0;i<5;i++) {
+  const f = new THREE.Mesh(new THREE.ConeGeometry(0.22, 0.8+i*0.1, 10), flameMat);
+  f.position.set(-8.4+i*0.4, 0.62, -8.95);
+  scene.add(f); flames.push(f);
+}
+
+// ---------- 12 个可交互展台 ----------
+const NAMES = ['绿宝石牌','蓝宝石牌','红宝石牌','黑曜石牌','黄金牌','贵族牌','发展卡','城市牌','骑士牌','财富牌','声望牌','奥秘牌'];
+const COLORS = [0x2f8f67,0x3c6bb0,0xb14a42,0x44424a,0xc39a3c,0x8a6bb0,0x4d7f9c,0x9c7a4d,0x6b4a8f,0xb08a3c,0x9c4d6b,0x4d9c9c];
+const pickables = [];
+const exhibits = [];
+for (let i=0;i<12;i++) {
+  const a = i/12*Math.PI*2 - Math.PI/2;
+  const x = Math.cos(a)*6.5, z = Math.sin(a)*6.5;
+  const base = new THREE.Mesh(new THREE.CylinderGeometry(0.5,0.62,0.8,16),
+    new THREE.MeshStandardMaterial({ color: 0x4a3527, roughness: 0.9 }));
+  base.position.set(x,0.4,z); base.castShadow = true; scene.add(base);
+  const cardMat = new THREE.MeshStandardMaterial({ color: COLORS[i], roughness: 0.42, metalness: 0.12, emissive: 0x000000 });
+  const card = new THREE.Mesh(new THREE.BoxGeometry(0.9,1.15,0.08), cardMat);
+  card.position.set(x,1.75,z);
+  card.lookAt(0,1.75,0);
+  card.castShadow = true;
+  card.userData = { kind:'exhibit', index:i, name:NAMES[i], baseScale:card.scale.clone() };
+  scene.add(card); pickables.push(card); exhibits.push(card);
+}
+
+// ---------- 宝箱关键帧动画 ----------
+const chest = new THREE.Group();
+chest.position.set(7.6, 0, -6.4);
+const chestBody = new THREE.Mesh(new THREE.BoxGeometry(1.6,0.9,1.1),
+  new THREE.MeshStandardMaterial({ color: 0x6b4226, roughness: 0.82 }));
+chestBody.position.y = 0.45; chestBody.castShadow = true; chest.add(chestBody);
+const lid = new THREE.Group();
+const lidMesh = new THREE.Mesh(new THREE.BoxGeometry(1.66,0.34,1.16),
+  new THREE.MeshStandardMaterial({ color: 0x8a5a2e, roughness: 0.75 }));
+lidMesh.position.y = 0.17; lidMesh.castShadow = true; lid.add(lidMesh);
+lid.position.y = 0.9; chest.add(lid); scene.add(chest);
+const clip = new THREE.AnimationClip('openChest', 1.4, [
+  new THREE.VectorKeyframeTrack('.position', [0,0.7,1.4],
+    [0,0.9,0, 0,1.55,0, 0,1.25,0])
+]);
+let mixer = null, action = null;
+function playChest() {
+  mixer = new THREE.AnimationMixer(lid);
+  action = mixer.clipAction(clip);
+  action.setLoop(THREE.LoopOnce,1);
+  action.clampWhenFinished = true;
+  action.play();
+}
+
+// ---------- 粒子系统 ----------
+const MAXP = 180;
+const pPos = new Float32Array(MAXP*3), pVel = new Float32Array(MAXP*3), pLife = new Float32Array(MAXP);
+const pGeo = new THREE.BufferGeometry();
+pGeo.setAttribute('position', new THREE.BufferAttribute(pPos,3));
+pGeo.setDrawRange(0,0);
+const pMat = new THREE.PointsMaterial({ color:0xffd479, size:0.13, transparent:true, opacity:0.9,
+  blending:THREE.AdditiveBlending, depthWrite:false });
+const points = new THREE.Points(pGeo, pMat);
+scene.add(points);
+let pActive = 0;
+function emit(pos, n=36) {
+  if (reduce) return;
+  for (let k=0;k<n && pActive<MAXP;k++) {
+    const i = pActive++;
+    pPos[i*3]=pos.x; pPos[i*3+1]=pos.y; pPos[i*3+2]=pos.z;
+    const a = Math.random()*Math.PI*2, s = 0.8+Math.random()*1.6;
+    pVel[i*3]=Math.cos(a)*s*0.35; pVel[i*3+1]=1.1+Math.random()*1.8; pVel[i*3+2]=Math.sin(a)*s*0.35;
+    pLife[i]=0.8+Math.random()*0.7;
+  }
+  pGeo.setDrawRange(0,pActive);
+}
+function updateParticles(dt) {
+  if (reduce || !pActive) return;
+  for (let i=0;i<pActive;i++) {
+    pLife[i]-=dt;
+    if (pLife[i]<=0) {
+      const last = --pActive;
+      for (let c=0;c<3;c++) { pPos[i*3+c]=pPos[last*3+c]; pVel[i*3+c]=pVel[last*3+c]; }
+      pLife[i]=pLife[last]; i--; continue;
+    }
+    pPos[i*3]+=pVel[i*3]*dt; pPos[i*3+1]+=pVel[i*3+1]*dt; pPos[i*3+2]+=pVel[i*3+2]*dt;
+    pVel[i*3+1]-=2.4*dt;
+  }
+  pGeo.attributes.position.needsUpdate = true;
+  pGeo.setDrawRange(0,pActive);
+}
+
+// ---------- 轻量后处理：RenderTarget + 全屏 Pass ----------
+let rt = new THREE.WebGLRenderTarget(W(),H(),{ minFilter:THREE.LinearFilter, magFilter:THREE.LinearFilter });
+const postScene = new THREE.Scene();
+const postCam = new THREE.OrthographicCamera(-1,1,1,-1,0,1);
+const postMat = new THREE.ShaderMaterial({
+  uniforms: { tDiffuse:{value:rt.texture}, texel:{value:new THREE.Vector2(1/W(),1/H())} },
+  vertexShader: 'varying vec2 vUv; void main(){ vUv=uv; gl_Position=vec4(position.xy,0.0,1.0); }',
+  fragmentShader: `varying vec2 vUv; uniform sampler2D tDiffuse; uniform vec2 texel;
+    void main(){ vec3 c=texture2D(tDiffuse,vUv).rgb; vec3 b=vec3(0.0);
+      for(int i=-2;i<=2;i++) for(int j=-2;j<=2;j++){
+        vec2 o=vec2(float(i),float(j))*texel*2.0;
+        vec3 s=texture2D(tDiffuse,vUv+o).rgb;
+        float l=max(dot(s,vec3(0.2126,0.7152,0.0722))-0.45,0.0);
+        b+=s*l;
+      }
+      vec3 col = c + b*0.10;
+      col = pow(col, vec3(0.86));
+      gl_FragColor=vec4(col,1.0);
+    }`
+});
+postScene.add(new THREE.Mesh(new THREE.PlaneGeometry(2,2), postMat));
+
+// ---------- 输入状态 ----------
+const keys = Object.create(null);
+let yaw = 0, pitch = 0, vy = 0, onGround = true;
+let dragging = false, lastX=0, lastY=0, moved=0;
+let pointer = new THREE.Vector2(0,0);
+let hovered = null;
+let paused = false, reduce = false, post = true;
+let dtLast = 0, frameMs = 0, fps = 0, fpsAcc=0, fpsN=0;
+let clipT = 0, interactionCount = 0;
+const clock = new THREE.Clock();
+
+addEventListener('keydown', e => {
+  keys[e.code]=true;
+  if (e.code==='Space' && onGround && !paused) { vy=6.2; onGround=false; }
+});
+addEventListener('keyup', e => { keys[e.code]=false; });
+cv.addEventListener('pointerdown', e => { dragging=true; lastX=e.clientX; lastY=e.clientY; moved=0; cv.setPointerCapture(e.pointerId); });
+cv.addEventListener('pointermove', e => {
+  pointer.x = (e.clientX/W())*2-1; pointer.y = -(e.clientY/H())*2+1;
+  if (!dragging) return;
+  const dx=e.clientX-lastX, dy=e.clientY-lastY;
+  moved += Math.abs(dx)+Math.abs(dy);
+  yaw -= dx*0.004; pitch = Math.max(-1.1, Math.min(1.1, pitch - dy*0.004));
+  lastX=e.clientX; lastY=e.clientY;
+});
+cv.addEventListener('pointerup', e => {
+  if (!dragging) return;
+  dragging=false;
+  if (moved<6) selectAt(pointer.x, pointer.y);
+});
+addEventListener('resize', () => {
+  camera.aspect=W()/H(); camera.updateProjectionMatrix();
+  renderer.setSize(W(),H(),false);
+  rt.setSize(W(),H());
+  postMat.uniforms.texel.value.set(1/W(),1/H());
+});
+
+const ray = new THREE.Raycaster();
+function hitAt(x,y) {
+  ray.setFromCamera(new THREE.Vector2(x,y), camera);
+  const hits = ray.intersectObjects(pickables,false);
+  return hits.length ? hits[0] : null;
+}
+function selectAt(x,y) {
+  const h = hitAt(x,y);
+  if (!h) return null;
+  const o = h.object;
+  emit(h.point, 36);
+  if (!reduce) playChest();
+  interactionCount++;
+  infoBox.style.display='block';
+  infoBox.innerHTML = `<h3>${o.userData.name}</h3>交互次数：${interactionCount}<br>命中距离：${h.distance.toFixed(2)} m<br>交点：(${h.point.x.toFixed(2)}, ${h.point.y.toFixed(2)}, ${h.point.z.toFixed(2)})<br><br>选中时触发：粒子反馈 + 宝箱关键帧动画。`;
+  return o.userData.name;
+}
+function setHover(h) {
+  if (hovered === h) return;
+  if (hovered) {
+    hovered.material.emissive.setHex(0x000000);
+    hovered.scale.copy(hovered.userData.baseScale);
+  }
+  hovered = h;
+  if (hovered) {
+    hovered.material.emissive.setHex(0x4a3720);
+    hovered.scale.set(1.12,1.12,1.12);
+  }
+}
+
+function frame() {
+  requestAnimationFrame(frame);
+  const dt = Math.min(0.05, clock.getDelta());
+  dtLast = dt;
+  frameMs = frameMs ? frameMs*0.9 + dt*1000*0.1 : dt*1000;
+  fpsAcc += dt; fpsN++;
+  if (fpsAcc>=0.5) { fps = fpsN/fpsAcc; fpsAcc=0; fpsN=0; }
+  if (!paused) {
+    // 第一人称移动：输入状态 × 朝向 × delta time
+    let fx=0, fz=0;
+    if (keys['KeyW']||keys['ArrowUp']) fz-=1;
+    if (keys['KeyS']||keys['ArrowDown']) fz+=1;
+    if (keys['KeyA']||keys['ArrowLeft']) fx-=1;
+    if (keys['KeyD']||keys['ArrowRight']) fx+=1;
+    const len = Math.hypot(fx,fz)||1;
+    const speed = 3.6;
+    const dx = (fz*Math.sin(yaw)+fx*Math.cos(yaw))/len*speed*dt;
+    const dz = (fz*Math.cos(yaw)-fx*Math.sin(yaw))/len*speed*dt;
+    camera.position.x = Math.max(-8.8, Math.min(8.8, camera.position.x+dx));
+    camera.position.z = Math.max(-8.8, Math.min(8.8, camera.position.z+dz));
+    const d = Math.hypot(camera.position.x, camera.position.z);
+    if (d<3.65) {
+      const k=3.65/(d||1);
+      camera.position.x*=k; camera.position.z*=k;
+    }
+    vy -= 17*dt;
+    camera.position.y += vy*dt;
+    if (camera.position.y<1.6) { camera.position.y=1.6; vy=0; onGround=true; }
+    camera.rotation.order='YXZ';
+    camera.rotation.y=yaw; camera.rotation.x=pitch;
+    // 动画、粒子与环境反馈
+    if (mixer) { mixer.update(dt); clipT=Math.min(1.4, clipT+dt); }
+    updateParticles(dt);
+    fire.intensity = 17 + Math.sin(performance.now()/1000*7.2)*2.4;
+    for (let i=0;i<flames.length;i++) flames[i].scale.y = 0.9 + Math.sin(performance.now()/320+i)*0.12;
+    if (!reduce) setHover(hitAt(pointer.x,pointer.y)?.object || null);
+    else setHover(null);
+  }
+  if (post && !reduce) {
+    renderer.setRenderTarget(rt);
+    renderer.render(scene,camera);
+    renderer.setRenderTarget(null);
+    renderer.render(postScene,postCam);
+  } else {
+    renderer.setRenderTarget(null);
+    renderer.render(scene,camera);
+  }
+  if (performance.now() - (window.__lab7LastHud||0) > 250) {
+    window.__lab7LastHud = performance.now();
+    const rows = [
+      ['输入状态', Object.keys(keys).filter(k=>keys[k]).join(',')||'无'],
+      ['相机位置', `(${camera.position.x.toFixed(2)}, ${camera.position.y.toFixed(2)}, ${camera.position.z.toFixed(2)})`],
+      ['朝向 yaw/pitch', `${yaw.toFixed(2)} / ${pitch.toFixed(2)}`.replace(')}',')')],
+      ['竖直速度 vy', vy.toFixed(2)+' m/s'],
+      ['落地约束', onGround?'已接地':'空中'],
+      {sec:'场景统计'},
+      ['可交互展台', pickables.length],
+      ['活跃粒子', pActive+' / '+MAXP],
+      ['关键帧时间', clipT.toFixed(2)+' s'],
+      ['交互次数', interactionCount],
+      {sec:'性能'},
+      ['delta time', dtLast.toFixed(4)+' s'],
+      ['帧时间', frameMs.toFixed(2)+' ms'],
+      ['帧率', fps.toFixed(1)+' fps'],
+      ['后处理', post?'RenderTarget+Bloom Pass':'关闭'],
+      ['动态效果', reduce?'低动态':'完整'],
+      ['暂停', paused?'是':'否'],
+    ];
+    hudBody.innerHTML = rows.map(r=>r.sec
+      ? `<div class="sec">${r.sec}</div>`
+      : `<div class="row${/帧时间|delta/.test(r[0])?' hi':''}"><span class="k">${r[0]}</span><span class="v">${r[1]}</span></div>`).join('');
+  }
+}
+
+document.getElementById('bPost').onclick = e => {
+  post = !post;
+  e.currentTarget.classList.toggle('on',post);
+  e.currentButton = null;
+  e.currentTarget.textContent = '后处理：'+(post?'开':'关');
+};
+document.getElementById('bPause').onclick = e => {
+  paused=!paused; e.currentTarget.classList.toggle('on',paused);
+  e.target.textContent = paused?'继续':'暂停';
+};
+document.getElementById('bReduce').onclick = e => {
+  reduce=!reduce; e.currentTarget.classList.toggle('on',reduce);
+  e.currentTarget.textContent = reduce?'低动态：开':'降低动态';
+  if (reduce) { pActive=0; pGeo.setDrawRange(0,0); infoBox.style.display='none'; }
+};
+document.getElementById('bReset').onclick = () => {
+  camera.position.set(0,1.6,4.8); yaw=0; pitch=0; vy=0; onGround=true;
+  pActive=0; pGeo.setDrawRange(0,0); clipT=0; mixer=null; interactionCount=0;
+  infoBox.style.display='none';
+  Object.keys(keys).forEach(k=>keys[k]=false);
+};
+
+window.__lab7 = {
+  state(){ return { pos:camera.position.toArray(), yaw, pitch, vy, onGround,
+    dt:dtLast, frameMs, fps, keys:Object.fromEntries(Object.keys(keys).map(k=>[k,!!keys[k]])),
+    exhibits:pickables.length, particles:pActive, clipT, interactions:interactionCount,
+    post, reduce, paused, errs:errs.slice(0,5) }; },
+  key(code,on=true){ keys[code]=!!on; if(on && code==='Space'&&onGround){ vy=6.2; onGround=false; } return !!keys[code]; },
+  look(dx,dy){ yaw-=dx*0.004; pitch=Math.max(-1.1,Math.min(1.1,pitch-dy*0.004)); return {yaw,pitch}; },
+  pick(x=0,y=0){ const h=hitAt(x,y); return h?h.object.userData.name:null; },
+  interact(x=0,y=0){ return selectAt(x,y); },
+  setPost(v){ post=!!v; return post; },
+  setReduce(v){ reduce=!!v; return reduce; },
+  setPause(v){ paused=!!v; return paused; },
+  reset(){ camera.position.set(0,1.6,4.8); yaw=0; pitch=0; vy=0; onGround=true; pActive=0; clipT=0; interactionCount=0;
+    pGeo.setDrawRange(0,0); infoBox.style.display='none'; return true; },
+  hud(){ return hudBody.innerText; },
+  errs(){ return errs.slice(); }
+};
+frame();
+</script>
+</body>
+</html>
