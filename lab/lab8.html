@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<title>实验八 VR 场景性能诊断与综合优化 · 璀璨宝石 3D</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #0b1018; }
+  #cv { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  #panel { position: absolute; left: 14px; top: 14px; width: 350px; max-height: calc(100% - 28px); overflow: auto;
+    background: rgba(10,16,26,.9); border: 1px solid #24334a; border-radius: 10px; padding: 9px 12px 10px;
+    color: #cfe0f5; font: 12px/1.55 "Cascadia Mono", Consolas, "Microsoft YaHei", monospace;
+    backdrop-filter: blur(6px); box-shadow: 0 10px 30px rgba(0,0,0,.45); }
+  #panel b { color: #eaf3ff; font-size: 13px; }
+  .row { display: flex; justify-content: space-between; gap: 8px; padding: 1px 0; }
+  .k { color: #7f95b3; white-space: nowrap; }
+  .v { color: #9ee7ff; text-align: right; }
+  .hi .v { color: #ffd479; }
+  .sec { margin: 7px 0 3px; padding-top: 5px; border-top: 1px dashed #24334a; color: #6f88a8; font-size: 11px; }
+  #ctrl { position: absolute; right: 14px; top: 14px; width: 300px; background: rgba(10,16,26,.9);
+    border: 1px solid #24334a; border-radius: 10px; padding: 9px 12px 10px; color: #dbe9f7;
+    font: 12px/1.6 "Microsoft YaHei", sans-serif; }
+  #ctrl b { color: #ffd479; }
+  #ctrl label { display: flex; justify-content: space-between; align-items: center; margin: 2px 0; }
+  #ctrl input[type=range] { width: 150px; }
+  #ctrl button { background:#233b56; color:#cfe8ff; border:1px solid #3d6388; border-radius:7px;
+    padding:5px 10px; margin:4px 4px 0 0; cursor:pointer; font:12px "Microsoft YaHei"; }
+  #ctrl button.on { background:#6fc3ff; color:#0b1018; font-weight:700; }
+  #result { position: absolute; right: 14px; bottom: 14px; width: 420px; background: rgba(10,16,26,.92);
+    border: 1px solid #3b5876; border-radius: 10px; padding: 9px 12px; color: #dbe9f7;
+    font: 12px/1.55 Consolas, "Microsoft YaHei", monospace; white-space: pre-wrap; display:none; }
+</style>
+<script type="importmap">{ "imports": { "three": "../vendor/three.module.js" } }</script>
+</head>
+<body>
+<canvas id="cv"></canvas>
+<div id="panel"><b>实验八 · 性能诊断仪表盘</b><div id="rows"></div></div>
+<div id="ctrl">
+  <b>控制变量</b><br>
+  <label>DPR 像素比 <input id="dpr" type="range" min="0.5" max="2" step="0.25" value="1"></label>
+  <label>阴影 <input id="shadow" type="checkbox" checked></label>
+  <label>点光源 <input id="plight" type="checkbox" checked></label>
+  <label>静态几何 <input id="geo" type="checkbox" checked></label>
+  <label>Instancing 合批 <input id="inst" type="checkbox"></label>
+  <label>视锥剔除/距离暂停 <input id="cull" type="checkbox"></label>
+  <button id="bBase">基准</button><button id="bOpt">综合优化</button><button id="bReset">重置</button><button id="bDispose">资源释放</button>
+  <div style="margin-top:6px;color:#9ee7ff">采样：120 帧，输出 avg / p95 / draw calls / tris</div>
+</div>
+<div id="result"></div>
+<script type="module">
+import * as THREE from 'three';
+const cv=document.getElementById('cv'), rows=document.getElementById('rows'), resultEl=document.getElementById('result');
+const W=()=>window.innerWidth, H=()=>window.innerHeight;
+const errs=[]; addEventListener('error',e=>errs.push(String(e.message)));
+const renderer=new THREE.WebGLRenderer({canvas:cv,antialias:true,powerPreference:'high-performance'});
+renderer.setPixelRatio(1); renderer.setSize(W(),H(),false);
+renderer.shadowMap.enabled=true; renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.toneMapping=THREE.ACESFilmicToneMapping; renderer.toneMappingExposure=1.15;
+renderer.outputColorSpace=THREE.SRGBColorSpace;
+const scene=new THREE.Scene(); scene.background=new THREE.Color(0x12100d);
+scene.fog=new THREE.Fog(0x12100d,18,42);
+const cam=new THREE.PerspectiveCamera(58,W()/H(),0.1,120);
+cam.position.set(0,4.2,13); cam.lookAt(0,1.2,0);
+const hemi=new THREE.HemisphereLight(0xffe4bd,0x1b120a,1.05); scene.add(hemi);
+const dir=new THREE.DirectionalLight(0xffd8a0,2.1); dir.position.set(6,12,8); dir.castShadow=true;
+dir.shadow.mapSize.set(512,512); dir.shadow.camera.left=-16; dir.shadow.camera.right=16;
+dir.shadow.camera.top=16; dir.shadow.camera.bottom=-16; scene.add(dir);
+const points=[];
+for(let i=0;i<8;i++){
+  const l=new THREE.PointLight([0xff8a3c,0x7fb0ff,0xffd479][i%3],12,12,2);
+  const a=i/8*Math.PI*2; l.position.set(Math.cos(a)*8,3.2,Math.sin(a)*8);
+  scene.add(l); points.push(l);
+}
+const floor=new THREE.Mesh(new THREE.PlaneGeometry(40,40),
+  new THREE.MeshStandardMaterial({color:0x4a3525,roughness:.92}));
+floor.rotation.x=-Math.PI/2; floor.receiveShadow=true; scene.add(floor);
+const table=new THREE.Mesh(new THREE.CylinderGeometry(4,4,.3,48),
+  new THREE.MeshStandardMaterial({color:0x165c46,roughness:.75}));
+table.position.y=.9; table.receiveShadow=true; scene.add(table);
+
+// 静态几何：60 个展台模型
+const staticGroup=new THREE.Group(); scene.add(staticGroup);
+const stoneMat=new THREE.MeshStandardMaterial({color:0x6a5a48,roughness:.95});
+for(let i=0;i<60;i++){
+  const a=i/60*Math.PI*2, r=7.5+Math.sin(i)*0.6;
+  const m=new THREE.Mesh(new THREE.BoxGeometry(.8,1.4+Math.sin(i)*.25,.45),stoneMat);
+  m.position.set(Math.cos(a)*r,.7,Math.sin(a)*r);
+  m.rotation.y=-a; m.castShadow=true; m.receiveShadow=true;
+  m.userData.baseY=.7; staticGroup.add(m);
+}
+// Instancing 对照：同形状展台用一个 draw call
+const instMesh=new THREE.InstancedMesh(new THREE.BoxGeometry(.8,1.4,.45),stoneMat,60);
+const dummy=new THREE.Object3D();
+for(let i=0;i<60;i++){
+  const a=i/60*Math.PI*2, r=7.5+Math.sin(i)*.6;
+  dummy.position.set(Math.cos(a)*r,.7,Math.sin(a)*r); dummy.rotation.y=-a; dummy.updateMatrix();
+  instMesh.setMatrixAt(i,dummy.matrix);
+}
+instMesh.castShadow=true; instMesh.visible=false; scene.add(instMesh);
+// 卡牌对象 42 个
+const cards=[];
+const cardColors=[0x2f8f67,0x3c6bb0,0xb14a42,0x44424a,0xc39a3c,0x8a6bb0,0x4d7f9c];
+for(let i=0;i<42;i++){
+  const a=i/42*Math.PI*2, r=5.5;
+  const m=new THREE.Mesh(new THREE.BoxGeometry(.85,1.1,.06),
+    new THREE.MeshStandardMaterial({color:cardColors[i%cardColors.length],roughness:.45,emissive:0x0a0805}));
+  m.position.set(Math.cos(a)*r,1.65,Math.sin(a)*r); m.lookAt(0,1.65,0);
+  m.userData.spin=Math.random()*Math.PI*2; cards.push(m); scene.add(m);
+}
+// 粒子
+const PN=120, pa=new Float32Array(PN*3), pg=new THREE.BufferGeometry();
+pg.setAttribute('position',new THREE.BufferAttribute(pa,3));
+const parts=new THREE.Points(pg,new THREE.PointsMaterial({color:0xffd479,size:.12,transparent:true,opacity:.8,depthWrite:false}));
+scene.add(parts);
+
+const P={dpr:1,shadow:true,plight:true,geo:true,inst:false,cull:false};
+function apply(){
+  renderer.setPixelRatio(P.dpr); renderer.setSize(W(),H(),false);
+  renderer.shadowMap.enabled=P.shadow;
+  dir.castShadow=P.shadow;
+  points.forEach(l=>l.visible=P.plight);
+  staticGroup.visible=P.geo && !P.inst;
+  instMesh.visible=P.inst;
+  scene.traverse(o=>{ if(o.material){ const ms=Array.isArray(o.material)?o.material:[o.material];
+    ms.forEach(m=>{ m.needsUpdate=true; }); } });
+}
+document.getElementById('dpr').oninput=e=>{P.dpr=Number(e.target.value);apply();};
+for(const [id,key] of [['shadow','shadow'],['plight','plight'],['geo','geo'],['inst','inst'],['cull','cull']]){
+  document.getElementById(id).onchange=e=>{P[key]=e.target.checked;apply();};
+}
+function syncUI(){
+  document.getElementById('dpr').value=P.dpr;
+  for(const k of ['shadow','plight','geo','inst','cull']) document.getElementById(k).checked=P[k];
+  apply();
+}
+document.getElementById('bBase').onclick=()=>{ Object.assign(P,{dpr:1,shadow:true,plight:true,geo:true,inst:false,cull:false}); syncUI(); };
+document.getElementById('bOpt').onclick=()=>{ Object.assign(P,{dpr:.75,shadow:false,plight:false,geo:false,inst:true,cull:true}); syncUI(); };
+document.getElementById('bReset').onclick=()=>{ Object.assign(P,{dpr:1,shadow:true,plight:true,geo:true,inst:false,cull:false}); syncUI(); resultEl.style.display='none'; };
+function disposeDemo(){
+  const before={geometries:renderer.info.memory.geometries,textures:renderer.info.memory.textures};
+  const g=new THREE.Group();
+  const geo=new THREE.BoxGeometry(.5,.5,.5);
+  const mat=new THREE.MeshStandardMaterial({color:0x88aaff});
+  for(let i=0;i<40;i++){ const m=new THREE.Mesh(geo,mat); m.position.set(i%10,0,Math.floor(i/10)); g.add(m); }
+  scene.add(g); renderer.render(scene,cam);
+  const created={geometries:renderer.info.memory.geometries,textures:renderer.info.memory.textures};
+  scene.remove(g); geo.dispose(); mat.dispose(); g.clear();
+  renderer.render(scene,cam);
+  const after={geometries:renderer.info.memory.geometries,textures:renderer.info.memory.textures};
+  return {before,created,after,releasedGeometries:before.geometries-after.geometries};
+}
+document.getElementById('bDispose').onclick=()=>{ const r=disposeDemo(); resultEl.style.display='block'; resultEl.textContent='资源生命周期实测\n'+JSON.stringify(r,null,2); };
+syncUI();
+
+let paused=false, t=0, samples=[], renderSamples=[];
+let last=performance.now();
+function frame(){
+  requestAnimationFrame(frame);
+  const now=performance.now(); const dt=Math.min(.05,(now-last)/1000); last=now;
+  if(!paused){
+    t+=dt;
+    for(let i=0;i<cards.length;i++){
+      if(P.cull){
+        const d=cam.position.distanceTo(cards[i].position);
+        cards[i].visible=d<18;
+        if(!cards[i].visible) continue;
+      } else cards[i].visible=true;
+      cards[i].rotation.z=Math.sin(t*1.2+cards[i].userData.spin)*.06;
+    }
+    for(let i=0;i<PN;i++){
+      const a=i/PN*Math.PI*2+t*(.25+i%3*.08), r=3+((i*7)%10)*.7;
+      pa[i*3]=Math.cos(a)*r; pa[i*3+1]=1.2+((i*13)%17)*.18; pa[i*3+2]=Math.sin(a)*r;
+    }
+    pg.attributes.position.needsUpdate=true;
+  }
+  const r0=performance.now();
+  renderer.render(scene,cam);
+  renderSamples.push(performance.now()-r0);
+  if(renderSamples.length>600) renderSamples.shift();
+  samples.push(dt*1000); if(samples.length>600) samples.shift();
+  if(now-(window.__lastHud||0)>300){
+    window.__lastHud=now;
+    const s=stat(samples.slice(-120));
+    const rs=stat(renderSamples);
+    const info=renderer.info;
+    const mem=performance.memory ? performance.memory.usedJSHeapSize/1048576 : 0;
+    const rowsData=[
+      ['相机路线','固定俯视环视'],
+      ['分辨率',`${W()}×${H()} @ DPR ${P.dpr}`],
+      ['帧率',s.fps.toFixed(1)+' fps'],
+      ['帧间隔(含等待)',s.avg.toFixed(2)+' ms'],
+      ['渲染调用耗时',rs.avg.toFixed(2)+' ms'],
+      ['渲染 P95',rs.p95.toFixed(2)+' ms'],
+      ['Draw Calls',info.render.calls],
+      ['三角形',info.render.triangles],
+      ['几何体',info.memory.geometries],
+      ['纹理',info.memory.textures],
+      ['JS 堆',mem?mem.toFixed(1)+' MB':'—'],
+      {sec:'场景对象'},
+      ['展台',P.inst?`InstancedMesh 1 / 60 实例`:'60 个独立 Mesh'],
+      ['卡牌',cards.filter(c=>c.visible).length+' / 42'],
+      ['点光源',points.filter(l=>l.visible).length+' / 8'],
+      ['阴影',P.shadow?'开启':'关闭'],
+      ['粒子',PN],
+      {sec:'采样'},
+      ['样本数',samples.length],
+      ['预算(60/72/90Hz)','16.7 / 13.9 / 11.1 ms'],
+      ['错误',errs.length?errs[0]:'无'],
+    ];
+    rows.innerHTML=rowsData.map(r=>r.sec?`<div class="sec">${r.sec}</div>`:
+      `<div class="row${/帧时间|Draw/.test(r[0])?' hi':''}"><span class="k">${r[0]}</span><span class="v">${r[1]}</span></div>`).join('');
+  }
+}
+function stat(a){
+  if(!a.length)return {avg:0,p95:0,fps:0};
+  const s=a.slice().sort((x,y)=>x-y);
+  const avg=a.reduce((p,c)=>p+c,0)/a.length;
+  return {avg,p95:s[Math.min(s.length-1,Math.floor(s.length*.95))],fps:1000/avg};
+}
+addEventListener('resize',()=>{cam.aspect=W()/H();cam.updateProjectionMatrix();renderer.setSize(W(),H(),false);});
+frame();
+
+window.__lab8={
+  state(){ const s=stat(samples.slice(-120)); const r=stat(renderSamples.slice(-120)); const info=renderer.info; return {
+    config:{...P}, avg:s.avg,p95:s.p95,fps:s.fps,renderAvg:r.avg,renderP95:r.p95,calls:info.render.calls,tris:info.render.triangles,
+    geometries:info.memory.geometries,textures:info.memory.textures,
+    objects:{cards:cards.filter(c=>c.visible).length,points:points.filter(l=>l.visible).length},
+    errs:errs.slice(0,5)}; },
+  set(k,v){ P[k]=v; syncUI(); return P[k]; },
+  preset(name){ document.getElementById(name==='base'?'bBase':name==='opt'?'bOpt':'bReset').click(); return {...P}; },
+  resetSamples(){ samples=[]; renderSamples=[]; return true; },
+  sample(ms=2500){ paused=false; samples=[]; renderSamples=[]; return new Promise(res=>setTimeout(()=>res(this.state()),ms)); },
+  bench(config, warm=900, ms=2500){
+    Object.assign(P,config); syncUI();
+    return new Promise(res=>setTimeout(()=>{
+      samples=[]; renderSamples=[];
+      setTimeout(()=>res(this.state()),ms);
+    },warm));
+  },
+  disposeDemo(){ return disposeDemo(); },
+  hud(){ return rows.innerText; },
+  errs(){ return errs.slice(); }
+};
+</script>
+</body>
+</html>
