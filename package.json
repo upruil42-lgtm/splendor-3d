@@ -5,7 +5,6 @@
   "type": "module",
   "description": "three.js 网页版璀璨宝石（人机对战）",
   "scripts": {
-    "test": "node tests/sim.mjs",
-    "serve": "node server.mjs"
+    "serve": "node tools/server.mjs"
   }
 }
