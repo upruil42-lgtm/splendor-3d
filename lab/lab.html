@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<title>计算机图形学实验台 · 璀璨宝石 3D</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #0b1018; }
+  #cv3d, #cvgl { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  #cvgl { display: none; }
+  #hud {
+    position: absolute; left: 14px; top: 14px; width: 372px; max-height: calc(100% - 28px);
+    background: rgba(10, 16, 26, 0.86); border: 1px solid #24334a; border-radius: 10px;
+    color: #cfe0f5; font: 12px/1.55 "Cascadia Mono", "Consolas", "Microsoft YaHei", monospace;
+    overflow: hidden; backdrop-filter: blur(6px); box-shadow: 0 10px 30px rgba(0,0,0,.45);
+  }
+  #hud-title {
+    padding: 9px 12px; font-size: 13px; font-weight: 700; color: #eaf3ff;
+    background: linear-gradient(90deg, #16233a, #101a2b); border-bottom: 1px solid #24334a;
+    letter-spacing: .3px;
+  }
+  #hud-body { padding: 8px 12px 10px; max-height: calc(100vh - 110px); overflow: auto; }
+  .row { display: flex; justify-content: space-between; gap: 10px; padding: 1px 0; }
+  .row .k { color: #7f95b3; white-space: nowrap; }
+  .row .v { color: #9ee7ff; text-align: right; }
+  .row.hi .v { color: #ffd479; }
+  .sec { margin: 7px 0 3px; padding-top: 5px; border-top: 1px dashed #24334a; color: #6f88a8; font-size: 11px; letter-spacing: .5px; }
+  table.m { border-collapse: collapse; margin: 3px 0 2px; font-size: 11px; }
+  table.m td { padding: 1px 5px; text-align: right; color: #9ee7ff; }
+  table.m td.lab { color: #7f95b3; }
+  pre.log {
+    margin: 4px 0 0; padding: 6px 8px; background: #080d15; border: 1px solid #24334a; border-radius: 6px;
+    color: #9be5a8; font-size: 11px; white-space: pre-wrap; max-height: 150px; overflow: auto;
+  }
+  pre.log.err { color: #ff9b9b; }
+  #tabs { position: absolute; right: 14px; top: 14px; display: flex; gap: 6px; }
+  #tabs button {
+    background: rgba(10,16,26,.86); color: #8fa6c4; border: 1px solid #24334a; border-radius: 8px;
+    padding: 6px 10px; font: 12px/1 "Microsoft YaHei", sans-serif; cursor: pointer;
+  }
+  #tabs button.on { color: #0b1018; background: #6fc3ff; border-color: #6fc3ff; font-weight: 700; }
+  .note { color: #6f88a8; font-size: 11px; margin-top: 6px; }
+</style>
+<script type="importmap">
+{
+  "imports": {
+    "three": "../vendor/three.module.js",
+    "three/addons/": "../vendor/"
+  }
+}
+</script>
+</head>
+<body>
+<canvas id="cv3d"></canvas>
+<canvas id="cvgl"></canvas>
+<div id="hud"><div id="hud-title">实验台</div><div id="hud-body"></div></div>
+<div id="tabs"></div>
+
+<script id="vs2" type="x-shader/x-vertex">#version 300 es
+in vec3 aPosition;
+in vec3 aColor;
+out vec3 vColor;
+uniform float uAlpha;
+void main() {
+  vColor = aColor;
+  gl_Position = vec4(aPosition, 1.0);
+  gl_PointSize = 7.0;
+}
+</script>
+<script id="fs2" type="x-shader/x-fragment">#version 300 es
+precision highp float;
+in vec3 vColor;
+out vec4 fragColor;
+uniform float uAlpha;
+void main() {
+  fragColor = vec4(vColor, uAlpha);
+}
+</script>
+
+<script type="module" src="./lab.js"></script>
+</body>
+</html>
