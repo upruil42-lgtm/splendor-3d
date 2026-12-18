@@ -1,0 +1,284 @@
+===== close =====
+No active sessions
+
+
+===== open =====
+### FAILED 0 ✓ 计算机图形学实验台 · 璀璨宝石 3D
+  http://127.0.0.1:5178/lab/lab.html?m=1
+ 
+
+===== viewport =====
+✓ Done
+
+
+===== m1-default =====
+"ok"
+
+
+===== m1-hud =====
+"TRS 参数（拖动滑块或调用 __lab.set）\nT 平移\n(0.90, 0.35, 0.00)\nR 旋转(°)\n(0, 55, 0)\nS 缩放\n(1.00, 1.00, 1.00)\n同一局部点 p=(0.42, 0, 0) 的世界坐标\n左：M = T·R·S\n(-0.709, 0.350, -0.344)\n右：M = R·T·S\n(2.607, 0.350, -1.081)\n两序位差 |Δp|\n3.397\n左：T·R·S 的 4×4 矩阵\n0.574\t0.000\t0.819\t0.900\n0.000\t1.000\t0.000\t0.350\n-0.819\t0.000\t0.574\t0.000\n0.000\t0.000\t0.000\t1.000\n右：R·T·S 的 4×4 矩阵\n0.574\t0.000\t0.819\t0.516\n0.000\t1.000\t0.000\t0.350\n-0.819\t0.000\t0.574\t-0.737\n0.000\t0.000\t0.000\t1.000\n三级层级：底座 → 大臂 → 小臂\n大臂局部转角\n35°\n小臂局部转角\n28°\n末端 hand 世界坐标\n(-0.997, 1.126, -1.886)\n渲染统计\n17 calls / 2216 tris"
+
+
+===== shot exp1-trs =====
+✓ Screenshot saved to C:\Users\18531\Desktop\璀璨宝石\lab\shots\exp1-trs.png
+
+
+===== m1-rts =====
+"ok"
+
+
+===== m1-hud2 =====
+"TRS 参数（拖动滑块或调用 __lab.set）\nT 平移\n(1.05, 0.75, 0.25)\nR 旋转(°)\n(0, 55, 0)\nS 缩放\n(1.25, 0.80, 1.00)\n同一局部点 p=(0.42, 0, 0) 的世界坐标\n左：M = T·R·S\n(-0.499, 0.750, -0.180)\n右：M = R·T·S\n(2.958, 0.750, -1.147)\n两序位差 |Δp|\n3.590\n左：T·R·S 的 4×4 矩阵\n0.717\t0.000\t0.819\t1.050\n0.000\t0.800\t0.000\t0.750\n-1.024\t0.000\t0.574\t0.250\n0.000\t0.000\t0.000\t1.000\n右：R·T·S 的 4×4 矩阵\n0.717\t0.000\t0.819\t0.807\n0.000\t0.800\t0.000\t0.750\n-1.024\t0.000\t0.574\t-0.717\n0.000\t0.000\t0.000\t1.000\n三级层级：底座 → 大臂 → 小臂\n大臂局部转角\n35°\n小臂局部转角\n28°\n末端 hand 世界坐标\n(-0.997, 1.126, -1.886)\n渲染统计\n17 calls / 2216 tris"
+
+
+===== shot exp1-rts =====
+✓ Screenshot saved to C:\Users\18531\Desktop\璀璨宝石\lab\shots\exp1-rts.png
+
+
+===== m1-hier =====
+true
+
+
+===== m1-hud3 =====
+"TRS 参数（拖动滑块或调用 __lab.set）\nT 平移\n(1.05, 0.75, 0.25)\nR 旋转(°)\n(0, 55, 0)\nS 缩放\n(1.25, 0.80, 1.00)\n同一局部点 p=(0.42, 0, 0) 的世界坐标\n左：M = T·R·S\n(-0.499, 0.750, -0.180)\n右：M = R·T·S\n(2.958, 0.750, -1.147)\n两序位差 |Δp|\n3.590\n左：T·R·S 的 4×4 矩阵\n0.717\t0.000\t0.819\t1.050\n0.000\t0.800\t0.000\t0.750\n-1.024\t0.000\t0.574\t0.250\n0.000\t0.000\t0.000\t1.000\n右：R·T·S 的 4×4 矩阵\n0.717\t0.000\t0.819\t0.807\n0.000\t0.800\t0.000\t0.750\n-1.024\t0.000\t0.574\t-0.717\n0.000\t0.000\t0.000\t1.000\n三级层级：底座 → 大臂 → 小臂\n大臂局部转角\n68°\n小臂局部转角\n52°\n末端 hand 世界坐标\n(-1.106, 0.152, -1.454)\n渲染统计\n12 calls / 760 tris"
+
+
+===== shot exp1-hierarchy =====
+✓ Screenshot saved to C:\Users\18531\Desktop\璀璨宝石\lab\shots\exp1-hierarchy.png
+
+
+===== m2 =====
+2
+
+
+===== m2-hud =====
+"WebGL 能力（gl.getParameter 实测）\nGL_VERSION\nWebGL 2.0 (OpenGL ES 3.0 Chromium)\nGLSL\nWebGL GLSL ES 3.00 (OpenGL ES GLSL ES 3.0 Chromium)\nMAX_VERTEX_ATTRIBS\n16\nMAX_TEXTURE_SIZE\n16384\n当前管线状态\n图元模式\nTRIANGLES\nDEPTH_TEST\n启用 (LESS)\nCULL_FACE\n关闭\nBLEND\n关闭\n顶点数据流\n顶点数 / 缓冲字节\n9 / 216 B\nstride / offset\n24 B / pos:0, color:12\n绘制调用\ndrawArrays(TRIANGLES, 0, 9)\n三角形数\n3\ngl.getError()\nNO_ERROR\n着色器编译 / 链接日志\n编译通过，无警告"
+
+
+===== shot exp2-triangles =====
+✓ Screenshot saved to C:\Users\18531\Desktop\璀璨宝石\lab\shots\exp2-triangles.png
+
+
+===== m2-lines =====
+"ok"
+
+
+===== shot exp2-lines =====
+✓ Screenshot saved to C:\Users\18531\Desktop\璀璨宝石\lab\shots\exp2-lines.png
+
+
+===== m2-nodepth =====
+"ok"
+
+
+===== m2-hud2 =====
+"WebGL 能力（gl.getParameter 实测）\nGL_VERSION\nWebGL 2.0 (OpenGL ES 3.0 Chromium)\nGLSL\nWebGL GLSL ES 3.00 (OpenGL ES GLSL ES 3.0 Chromium)\nMAX_VERTEX_ATTRIBS\n16\nMAX_TEXTURE_SIZE\n16384\n当前管线状态\n图元模式\nTRIANGLES\nDEPTH_TEST\n关闭\nCULL_FACE\n关闭\nBLEND\n启用 (SRC_ALPHA, 1-SRC_ALPHA) α=0.6\n顶点数据流\n顶点数 / 缓冲字节\n9 / 216 B\nstride / offset\n24 B / pos:0, color:12\n绘制调用\ndrawArrays(TRIANGLES, 0, 9)\n三角形数\n3\ngl.getError()\nNO_ERROR\n着色器编译 / 链接日志\n编译通过，无警告"
+
+
+===== shot exp2-nodepth =====
+✓ Screenshot saved to C:\Users\18531\Desktop\璀璨宝石\lab\shots\exp2-nodepth.png
+
+
+===== m2-fault =====
+"ok"
+
+
+===== m2-hud3 =====
+"WebGL 能力（gl.getParameter 实测）\nGL_VERSION\nWebGL 2.0 (OpenGL ES 3.0 Chromium)\nGLSL\nWebGL GLSL ES 3.00 (OpenGL ES GLSL ES 3.0 Chromium)\nMAX_VERTEX_ATTRIBS\n16\nMAX_TEXTURE_SIZE\n16384\n当前管线状态\n图元模式\nTRIANGLES\nDEPTH_TEST\n启用 (LESS)\nCULL_FACE\n关闭\nBLEND\n关闭\n顶点数据流\n顶点数 / 缓冲字节\n9 / 216 B\nstride / offset\n24 B / pos:0, color:12\n绘制调用\ndrawArrays(TRIANGLES, 0, 9)\n三角形数\n3\ngl.getError()\n0x502\n着色器编译 / 链接日志\nLINK: Types of varying 'vColor' differ between VERTEX and FRAGMENT shaders.\nFRAGMENT varying vColor does not match any VERTEX varying"
+
+
+===== shot exp2-fault =====
+✓ Screenshot saved to C:\Users\18531\Desktop\璀璨宝石\lab\shots\exp2-fault.png
+
+
+===== m2-reset =====
+"ok"
+
+
+===== m3 =====
+3
+
+
+===== m3-pick =====
+"{\"name\":\"card-01\",\"dist\":7.823056308092706,\"point\":[2.3556541018691894,0.11999999932944774,0.04257206113269252],\"face\":5}"
+
+
+===== m3-hud =====
+"相机参数\n投影类型\nPerspectiveCamera\nfov / near / far\n45° / 0.1 / 100\naspect\n1.7778\n投影矩阵 P（列主序转行）\nP_perspective\n1.358\t0.000\t0.000\t0.000\n0.000\t2.414\t0.000\t0.000\n0.000\t0.000\t-1.002\t-0.200\n0.000\t0.000\t-1.000\t0.000\n屏幕像素高度（同尺寸球体，深度不同）\n球 1 z≈4.4\n55.1 px\n球 2 z≈6.8\n63.6 px\n深度缓冲精度（24 位）\nz=5 处最小可分辨\n1.49e-5 m\nz=50 处最小可分辨\n1.49e-3 m\n屏幕拾取（Raycaster）\nNDC\n(0.38, -0.26)\n命中对象\ncard-01\n距离\n7.823\n交点(世界)\n(2.356, 0.120, 0.043)\n面索引 / UV\n5 / (0.508, 0.457)\n可拾取对象数\n14"
+
+
+===== shot exp3-persp-pick =====
+✓ Screenshot saved to C:\Users\18531\Desktop\璀璨宝石\lab\shots\exp3-persp-pick.png
+
+
+===== m3-ortho =====
+"ok"
+
+
+===== m3-hud2 =====
+"相机参数\n投影类型\nOrthographicCamera\nfov / near / far\nsize 3.44 / 0.1 / 100\naspect\n1.7778\n投影矩阵 P（列主序转行）\nP_orthographic\n0.164\t0.000\t0.000\t0.000\n0.000\t0.291\t0.000\t0.000\n0.000\t0.000\t-0.020\t-1.002\n0.000\t0.000\t0.000\t1.000\n屏幕像素高度（同尺寸球体，深度不同）\n球 1 z≈4.4\n56.5 px\n球 2 z≈6.8\n56.5 px\n深度缓冲精度（24 位）\nz=5 处最小可分辨\n1.49e-5 m\nz=50 处最小可分辨\n1.49e-3 m\n屏幕拾取（Raycaster）\nNDC\n(0.38, -0.26)\n命中对象\ncard-01\n距离\n7.353\n交点(世界)\n(2.630, 0.120, 0.093)\n面索引 / UV\n5 / (0.888, 0.405)\n可拾取对象数\n14"
+
+
+===== shot exp3-ortho =====
+✓ Screenshot saved to C:\Users\18531\Desktop\璀璨宝石\lab\shots\exp3-ortho.png
+
+
+===== m3-near =====
+true
+
+
+===== m3-hud3 =====
+"相机参数\n投影类型\nPerspectiveCamera\nfov / near / far\n45° / 0.01 / 1000\naspect\n1.7778\n投影矩阵 P（列主序转行）\nP_perspective\n1.358\t0.000\t0.000\t0.000\n0.000\t2.414\t0.000\t0.000\n0.000\t0.000\t-1.000\t-0.020\n0.000\t0.000\t-1.000\t0.000\n屏幕像素高度（同尺寸球体，深度不同）\n球 1 z≈4.4\n60.4 px\n球 2 z≈6.8\n70.7 px\n深度缓冲精度（24 位）\nz=5 处最小可分辨\n1.49e-4 m\nz=50 处最小可分辨\n1.49e-2 m\n屏幕拾取（Raycaster）\nNDC\n(0.38, -0.26)\n命中对象\ncard-01\n距离\n7.161\n交点(世界)\n(2.140, 0.120, -0.022)\n面索引 / UV\n4 / (0.209, 0.522)\n可拾取对象数\n14"
+
+
+===== shot exp3-near-small =====
+✓ Screenshot saved to C:\Users\18531\Desktop\璀璨宝石\lab\shots\exp3-near-small.png
+
+
+===== m4 =====
+4
+
+
+===== m4-mesh =====
+"ok"
+
+
+===== m4-hud =====
+"当前视图\n标签页\nmesh\nBufferGeometry 属性\nposition 顶点数\n90\nindex 索引数\n288\nnormal / uv\n有 / 有\n三角形数\n96\n网格诊断\n退化三角形\n0\n重复顶点\n40\n边界边（只属于一个面）\n72\n包围盒尺寸\n1.30 × 1.82 × 0.02\n着色方式\nsmooth（顶点法线）\n渲染统计\n4 calls / 96 tris"
+
+
+===== shot exp4-mesh =====
+✓ Screenshot saved to C:\Users\18531\Desktop\璀璨宝石\lab\shots\exp4-mesh.png
+
+
+===== m4-curve =====
+"ok"
+
+
+===== m4-hud2 =====
+"当前视图\n标签页\ncurve\n控制点 P0..P3\nP0\n(-1.600, 0.200, 0.000)\nP1\n(-0.700, 2.300, 0.600)\nP2\n(0.800, 0.100, -0.700)\nP3\n(1.700, 1.900, 0.000)\nde Casteljau 求值\nt\n0.420\nB(t)\n(-0.237, 1.185, 0.039)\n弧长（200 段折线）\n4.1700\n采样段数\n200\n渲染统计\n11 calls / 1760 tris"
+
+
+===== shot exp4-bezier =====
+✓ Screenshot saved to C:\Users\18531\Desktop\璀璨宝石\lab\shots\exp4-bezier.png
+
+
+===== m4-surf =====
+"ok"
+
+
+===== m4-hud3 =====
+"当前视图\n标签页\nsurface\n4×4 张量积 Bezier 曲面\n控制点数\n16\nu×v 采样\n26 × 26\n等参线条数\n6 + 6\n曲面顶点数\n676\n三角形数\n1250\n渲染统计\n19 calls / 2632 tris"
+
+
+===== shot exp4-surface =====
+✓ Screenshot saved to C:\Users\18531\Desktop\璀璨宝石\lab\shots\exp4-surface.png
+
+
+===== m4-sub =====
+"ok"
+
+
+===== m4-hud4 =====
+"当前视图\n标签页\nsub\nChaikin 切角细分（闭合折线）\n当前高亮层级\nlevel 3\nlevel 0\n7 点\nlevel 1\n14 点\nlevel 2\n28 点\nlevel 3\n56 点\nlevel 4\n112 点\n渲染统计\n223 calls / 17360 tris"
+
+
+===== shot exp4-subdiv =====
+✓ Screenshot saved to C:\Users\18531\Desktop\璀璨宝石\lab\shots\exp4-subdiv.png
+
+
+===== m5 =====
+5
+
+
+===== m5-hud =====
+"颜色管线\ntoneMapping\nACESFilmicToneMapping\ntoneMappingExposure\n1.00\noutputColorSpace\nSRGBColorSpace\n环境贴图\nequirect 512×256 → PMREM\nenvironmentIntensity\n1.60\n光源\n方向光强度\n5.00\n点光\n30 cd / 距离 18 / decay 2\n材质球矩阵 5×5\n横向 metalness\n0.00 → 1.00（步长 0.25）\n纵向 roughness\n0.05 → 1.00（步长 ≈0.24）\nbaseColor\n#d9b26a（线性参与光照）\n三种模型对照（左→右）\n左\nLambert：仅 kd·max(0,N·L)\n中\nBlinn-Phong：+ ks·(N·H)^64\n右\nPBR：Cook-Torrance + IBL\n向量显示\n关闭\n渲染统计\n29 calls / 92512 tris"
+
+
+===== shot exp5-matrix =====
+✓ Screenshot saved to C:\Users\18531\Desktop\璀璨宝石\lab\shots\exp5-matrix.png
+
+
+===== m5-vec =====
+"ok"
+
+
+===== shot exp5-vectors =====
+✓ Screenshot saved to C:\Users\18531\Desktop\璀璨宝石\lab\shots\exp5-vectors.png
+
+
+===== m5-measure =====
+"{\"note\":\"整帧 1600x900 实测：peak=球面高光最亮像素, clipped=RGB均>=250 的过曝像素数\",\"Linear\":{\"peak\":[255,255,255],\"clipped\":32},\"Reinhard\":{\"peak\":[255,255,254],\"clipped\":5},\"ACES\":{\"peak\":[255,255,255],\"clipped\":32}}"
+
+
+===== m5-lowexp =====
+"ok"
+
+
+===== m5-hud2 =====
+"颜色管线\ntoneMapping\nNoToneMapping\ntoneMappingExposure\n2.40\noutputColorSpace\nSRGBColorSpace\n环境贴图\nequirect 512×256 → PMREM\nenvironmentIntensity\n1.60\n光源\n方向光强度\n12.00\n点光\n30 cd / 距离 18 / decay 2\n材质球矩阵 5×5\n横向 metalness\n0.00 → 1.00（步长 0.25）\n纵向 roughness\n0.05 → 1.00（步长 ≈0.24）\nbaseColor\n#d9b26a（线性参与光照）\n三种模型对照（左→右）\n左\nLambert：仅 kd·max(0,N·L)\n中\nBlinn-Phong：+ ks·(N·H)^64\n右\nPBR：Cook-Torrance + IBL\n向量显示\n关闭\n渲染统计\n29 calls / 92512 tris"
+
+
+===== shot exp5-linear =====
+✓ Screenshot saved to C:\Users\18531\Desktop\璀璨宝石\lab\shots\exp5-linear.png
+
+
+===== m5-aces =====
+"ok"
+
+
+===== m5-measure2 =====
+"{\"note\":\"整帧 1600x900 实测：peak=球面高光最亮像素, clipped=RGB均>=250 的过曝像素数\",\"Linear\":{\"peak\":[255,255,255],\"clipped\":457},\"Reinhard\":{\"peak\":[255,255,255],\"clipped\":23},\"ACES\":{\"peak\":[255,255,255],\"clipped\":457}}"
+
+
+===== shot exp5-aces =====
+✓ Screenshot saved to C:\Users\18531\Desktop\璀璨宝石\lab\shots\exp5-aces.png
+
+
+===== m6 =====
+6
+
+
+===== m6-hud =====
+### FAILED 1  ✗ Evaluation error: SyntaxError: Invalid or unexpected token
+
+
+===== shot exp6-filter =====
+✓ Screenshot saved to C:\Users\18531\Desktop\璀璨宝石\lab\shots\exp6-filter.png
+
+
+===== m6-wrap =====
+"ok"
+
+
+===== shot exp6-clamp-nomip =====
+✓ Screenshot saved to C:\Users\18531\Desktop\璀璨宝石\lab\shots\exp6-clamp-nomip.png
+
+
+===== m6-sdf =====
+"ok"
+
+
+===== m6-hud2 =====
+"纹理参数（左 / 右两块地面共用）\n尺寸\n512 × 512 RGBA\nwrapS/wrapT\nRepeat\nminFilter\nLinearMipmapLinear\nmagFilter\nLinear\nanisotropy\n16×\nrepeat\n10.0\n显存估算（含 mip 链）\n1.33 MB\n法线贴图对照\n左球\n无 normalMap（仅几何法线）\n右球\nnormalMap + TBN（切线空间）\n程序化着色器\n模式\nSDF 圆 ∪ 方框\nuniform uTime\n3.65\n帧时间\n6.06 ms\n渲染统计\n6 calls / 12038 tris"
+
+
+===== shot exp6-sdf =====
+✓ Screenshot saved to C:\Users\18531\Desktop\璀璨宝石\lab\shots\exp6-sdf.png
+
+
+===== m6-noise =====
+"ok"
+
+
+===== shot exp6-noise =====
+✓ Screenshot saved to C:\Users\18531\Desktop\璀璨宝石\lab\shots\exp6-noise.png
+
+
+===== errs =====
+"[]"
+
+
+===== close2 =====
+✓ Closed session: default
+
