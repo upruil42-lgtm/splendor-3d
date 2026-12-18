@@ -1,0 +1,20 @@
+===== close =====
+No active sessions
+
+
+===== open =====
+### FAILED 0  ✓ 璀璨宝石 · 3D 人机对战
+  http://127.0.0.1:5178/
+
+
+===== ①PWA 自检 =====
+"{\"title\":\"璀璨宝石 · 3D 人机对战\",\"manifestLink\":\"./manifest.webmanifest\",\"manifest\":{\"ok\":true,\"type\":\"application/manifest+json; charset=utf-8\",\"name\":\"璀璨宝石 · 3D 人机对战\",\"display\":\"standalone\",\"orientation\":\"landscape\",\"icons\":[\"192x192\",\"512x512\"]},\"icons\":[\"icon-192.png:declared\",\"icon-512.png:declared\",\"icon-180.png:declared\"],\"errs\":[],\"splendor\":true}"
+
+
+===== ②截图 =====
+✓ Screenshot saved to C:\Users\18531\Desktop\璀璨宝石\tests\shot-pwa-local.png
+
+
+===== close all =====
+✓ Closed session: default
+

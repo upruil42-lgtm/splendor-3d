@@ -1,0 +1,32 @@
+===== close =====
+✓ Closed session: default
+
+
+===== open =====
+✓ 璀璨宝石 · 3D 人机对战
+  http://127.0.0.1:5178/
+(timed out but produced output)
+
+===== viewport =====
+✓ Done
+
+
+===== reload =====
+http://127.0.0.1:5178/
+
+
+===== 健康检查 =====
+"{\"errs\":[],\"cloud\":true,\"btnOnline\":true,\"game\":true,\"onlineApi\":true}"
+
+
+===== 打开联机面板 =====
+"{\"modal\":true,\"nameInput\":true}"
+
+
+===== 输入昵称进入主面板 =====
+"{\"menu\":true}"
+
+
+===== 关闭面板 =====
+"{\"closed\":true}"
+

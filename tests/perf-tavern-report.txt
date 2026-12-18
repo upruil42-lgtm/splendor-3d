@@ -1,0 +1,19 @@
+===== close =====
+✓ Closed session: default
+
+
+===== open =====
+### FAILED 0  spawnSync C:\Users\18531\.workbuddy\binaries\node\workspace\node_modules\agent-browser\bin\agent-browser-win32-x64.exe ETIMEDOUT
+
+===== viewport =====
+✓ Done
+
+
+===== 场景统计与渲染耗时 =====
+"{\"lights\":30,\"pointLights\":26,\"meshes\":752,\"casters\":91,\"transparent\":67,\"materials\":194,\"calls\":580,\"triangles\":19590,\"programs\":13,\"geometries\":450,\"textures\":67,\"fullMs\":21.75,\"noTavernMs\":0.41,\"noPointLightsMs\":13.01,\"noShadowMs\":32.57}"
+
+
+===== 实际帧率 =====
+"{\"rafFps\":131,\"rendersPerSec\":3,\"errs\":[]}"
+
+

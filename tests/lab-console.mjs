@@ -1,0 +1,10 @@
+import { execFileSync } from 'node:child_process';
+const EXE = 'C:/Users/18531/.workbuddy/binaries/node/workspace/node_modules/agent-browser/bin/agent-browser-win32-x64.exe';
+const run = (args) => { try { return execFileSync(EXE, args, {encoding:'utf8', timeout:40000, maxBuffer:1<<24}); } catch(e){ return 'FAIL ' + (e.stdout||'') + (e.stderr||''); } };
+console.log(run(['close','--all']));
+console.log(run(['open','http://127.0.0.1:5178/lab/lab.html?m=6']));
+console.log(run(['set','viewport','1600','900']));
+await new Promise(r=>setTimeout(r,2500));
+console.log(run(['console']));
+console.log(run(['errors']));
+console.log(run(['close','--all']));

@@ -1,0 +1,1751 @@
+===== close =====
+No active sessions
+
+
+===== open =====
+✓ 璀璨宝石 · 3D 人机对战
+  http://127.0.0.1:5178/
+(timed out but produced output)
+
+===== set device iPhone 12 =====
+✓ Done
+
+
+===== reload =====
+http://127.0.0.1:5178/
+
+
+===== ①竖屏-提示层状态 =====
+"{\"vw\":390,\"vh\":844,\"portraitMQ\":true,\"coarse\":false,\"isPhone\":true,\"maxTouchPoints\":0,\"rotateDisplay\":\"flex\",\"rotateVisible\":true,\"stageVisibility\":\"hidden\",\"allowPortrait\":false,\"fullBtn\":{\"hidden\":false,\"text\":\"全屏\"},\"rotFullHidden\":false,\"errs\":[],\"box\":{\"x0\":6.2,\"x1\":383.8,\"y0\":345,\"y1\":651},\"inside\":true,\"canvas\":{\"l\":0,\"t\":212,\"w\":390,\"h\":563},\"bar\":{\"t\":775,\"b\":844,\"h\":69,\"w\":390},\"overflowX\":false,\"dist\":27.39,\"aspect\":0.693}"
+
+
+===== ①竖屏截图 =====
+✓ Screenshot saved to C:\Users\18531\Desktop\璀璨宝石\tests\shot-rot-prompt.png
+
+
+===== ②点跳过竖屏 =====
+"{\"rotateDisplay\":\"none\",\"allowPortrait\":true,\"stageVisibility\":\"visible\"}"
+
+
+===== ②竖屏可用性 =====
+"{\"rotateHidden\":true,\"stageVisible\":true,\"barH\":69,\"errs\":[]}"
+
+
+===== ②竖屏截图 =====
+✓ Screenshot saved to C:\Users\18531\Desktop\璀璨宝石\tests\shot-rot-skip.png
+
+
+===== reload2 =====
+http://127.0.0.1:5178/
+
+
+===== ③重载后提示层 =====
+"{\"rotateDisplay\":\"flex\",\"allowPortrait\":false,\"errs\":[]}"
+
+
+===== 横屏视口 =====
+✓ Done
+
+
+===== ④横屏-取景/布局 =====
+"{\"vw\":844,\"vh\":390,\"portraitMQ\":false,\"coarse\":false,\"isPhone\":true,\"maxTouchPoints\":0,\"rotateDisplay\":\"none\",\"rotateVisible\":false,\"stageVisibility\":\"visible\",\"allowPortrait\":false,\"fullBtn\":{\"hidden\":false,\"text\":\"全屏\"},\"rotFullHidden\":false,\"errs\":[],\"box\":{\"x0\":296.3,\"x1\":547.7,\"y0\":131.3,\"y1\":336.3},\"inside\":true,\"canvas\":{\"l\":0,\"t\":106,\"w\":844,\"h\":232},\"bar\":{\"t\":338,\"b\":390,\"h\":52,\"w\":844},\"overflowX\":false,\"dist\":17.05,\"aspect\":3.638}"
+
+
+===== ④横屏截图 =====
+✓ Screenshot saved to C:\Users\18531\Desktop\璀璨宝石\tests\shot-land-scene.png
+
+
+===== ⑤横屏点白色筹码 =====
+"{\"ndc\":{\"x\":-0.13446166014887231,\"y\":-0.3094364532741144},\"clicked\":{\"cx\":365.2571794171759,\"cy\":257.8946285797973},\"chips\":1,\"hint\":\"已选 1 种宝石：钻（点同一颗可取消，最多 3 种）\"}"
+
+
+===== ⑤横屏点一级市场卡 =====
+"{\"buttons\":\"代币不足预留 +1 黄金取消\"}"
+
+
+===== ⑤取消选择 =====
+"ok"
+
+
+===== 提速 =====
+"ok"
+
+
+===== 步0 =====
+"H"
+
+
+===== 步1 =====
+"H"
+
+
+===== 步2 =====
+"H"
+
+
+===== 步3 =====
+"H"
+
+
+===== 步4 =====
+"H"
+
+
+===== 步5 =====
+"H"
+
+
+===== 步6 =====
+"H"
+
+
+===== 步7 =====
+"H"
+
+
+===== 步8 =====
+"H"
+
+
+===== 步9 =====
+"H"
+
+
+===== 步10 =====
+"H"
+
+
+===== 步11 =====
+"H"
+
+
+===== 步12 =====
+"H"
+
+
+===== 步13 =====
+"H"
+
+
+===== 步14 =====
+"H"
+
+
+===== 步15 =====
+"H"
+
+
+===== 步16 =====
+"H"
+
+
+===== 步17 =====
+"H"
+
+
+===== 步18 =====
+"H"
+
+
+===== 步19 =====
+"H"
+
+
+===== 步20 =====
+"H"
+
+
+===== 步21 =====
+"H"
+
+
+===== 步22 =====
+"H"
+
+
+===== 步23 =====
+"H"
+
+
+===== 步24 =====
+"H"
+
+
+===== 步25 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步26 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步27 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步28 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步29 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步30 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步31 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步32 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步33 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步34 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步35 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步36 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步37 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步38 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步39 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步40 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步41 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步42 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步43 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步44 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步45 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步46 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步47 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步48 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步49 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步50 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步51 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步52 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步53 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步54 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步55 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步56 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步57 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步58 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步59 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步60 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步61 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步62 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步63 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步64 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步65 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步66 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步67 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步68 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步69 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步70 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步71 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步72 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步73 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步74 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步75 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步76 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步77 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步78 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步79 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步80 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步81 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步82 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步83 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步84 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步85 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步86 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步87 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步88 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步89 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步90 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步91 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步92 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步93 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步94 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步95 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步96 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步97 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步98 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步99 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步100 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步101 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步102 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步103 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步104 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步105 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步106 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步107 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步108 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步109 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步110 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步111 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步112 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步113 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步114 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步115 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步116 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步117 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步118 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步119 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步120 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步121 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步122 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步123 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步124 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步125 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步126 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步127 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步128 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步129 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步130 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步131 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步132 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步133 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步134 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步135 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步136 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步137 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步138 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步139 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步140 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步141 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步142 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步143 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步144 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步145 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步146 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步147 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步148 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步149 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步150 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步151 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步152 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步153 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步154 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步155 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步156 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步157 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步158 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步159 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步160 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步161 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步162 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步163 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步164 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步165 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步166 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步167 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步168 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步169 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步170 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步171 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步172 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步173 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步174 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步175 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步176 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步177 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步178 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步179 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步180 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步181 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步182 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步183 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步184 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步185 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步186 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步187 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步188 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步189 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步190 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步191 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步192 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步193 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步194 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步195 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步196 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步197 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步198 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步199 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步200 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步201 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步202 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步203 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步204 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步205 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步206 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步207 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步208 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步209 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步210 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步211 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步212 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步213 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步214 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步215 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步216 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步217 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步218 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步219 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步220 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步221 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步222 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步223 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步224 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步225 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步226 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步227 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步228 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步229 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步230 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步231 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步232 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步233 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步234 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步235 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步236 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步237 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步238 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步239 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步240 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步241 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步242 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步243 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步244 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步245 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步246 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步247 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步248 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步249 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步250 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步251 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步252 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步253 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步254 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步255 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步256 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步257 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步258 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步259 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步260 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步261 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步262 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步263 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步264 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步265 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步266 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步267 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步268 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步269 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步270 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步271 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步272 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步273 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步274 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步275 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步276 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步277 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步278 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步279 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步280 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步281 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步282 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步283 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步284 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步285 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步286 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步287 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步288 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步289 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步290 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步291 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步292 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步293 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步294 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步295 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步296 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步297 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步298 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步299 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步300 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步301 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步302 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步303 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步304 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步305 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步306 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步307 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步308 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步309 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步310 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步311 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步312 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步313 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步314 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步315 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步316 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步317 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步318 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步319 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步320 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步321 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步322 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步323 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步324 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步325 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步326 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步327 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步328 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步329 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步330 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步331 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步332 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步333 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步334 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步335 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步336 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步337 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步338 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步339 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步340 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步341 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步342 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步343 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步344 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步345 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步346 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步347 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步348 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步349 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步350 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步351 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步352 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步353 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步354 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步355 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步356 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步357 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步358 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步359 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步360 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步361 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步362 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步363 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步364 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步365 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步366 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步367 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步368 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步369 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步370 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步371 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步372 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步373 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步374 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步375 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步376 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步377 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步378 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步379 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步380 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步381 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步382 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步383 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步384 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步385 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步386 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步387 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步388 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步389 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步390 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步391 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步392 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步393 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步394 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步395 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步396 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步397 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步398 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== 步399 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"errs\":[]}"
+
+
+===== ⑥横屏终局核对 =====
+"{\"over\":true,\"reason\":\"score\",\"scores\":[12,12,15,11],\"turns\":[25,25,25,25],\"modal\":true,\"rotateHidden\":true,\"errs\":[],\"renders\":611}"
+
+
+===== ⑥横屏结算截图 =====
+✓ Screenshot saved to C:\Users\18531\Desktop\璀璨宝石\tests\shot-land-result.png
+
+
+===== close2 =====
+✓ Closed session: default
+
+
+===== open desktop =====
+### FAILED exit=1 ✗ Could not configure browser: Failed to connect: 由于目标计算机积极拒绝，无法连接。 (os error 10061) (after 5 retries - daemon may be busy or unresponsive)
+ Command failed: C:\Users\18531\.workbuddy\binaries\node\workspace\node_modules\agent-browser\bin\agent-browser-win32-x64.exe open http://127.0.0.1:5178/ --init-script C:\Users\18531\Desktop\璀璨宝石\tests\init.js
+✗ Could not configure browser: Failed to connect: 由于目标计算机积极拒绝，无法连接。 (os error 10061) (after 5 retries - daemon may be busy or unresponsive)
+
+
+===== desktop viewport =====
+✓ Done
+(timed out but produced output)
+
+===== ⑦桌面端-取景/布局 =====
+### FAILED exit=1 ✗ Evaluation error: TypeError: Failed to execute 'getComputedStyle' on 'Window': parameter 1 is not of type 'Element'.
+    at <anonymous>:4:20
+    at <anonymous>:44:3
+ Command failed: C:\Users\18531\.workbuddy\binaries\node\workspace\node_modules\agent-browser\bin\agent-browser-win32-x64.exe eval (function(){
+  const S = window.__splendor;
+  const rot = document.getElementById('rotate');
+  const rotStyle = getComputedStyle(rot);
+  const stageEl = document.getElementById('stage');
+  const out = {
+    vw: innerWidth, vh: innerHeight,
+    portraitMQ: matchMedia('(orientation: portrait)').matches,
+    coarse: matchMedia('(pointer: coarse)').matches,
+    isPhone: document.documentElement.classList.contains('is-phone'),
+    maxTouchPoints: navigator.maxTouchPoints,
+    rotateDisplay: rotStyle.display,
+    rotateVisible: rotStyle.display !== 'none' && rotStyle.visibility !== 'hidden',
+    stageVisibility: getComputedStyle(stageEl).visibility,
+    allowPortrait: document.body.classList.contains('allow-portrait'),
+    fullBtn: (function(){const b=document.getElementById('btnFull'); if(!b) return null;
+      return {hidden: b.classList.contains('hidden'), text: b.textContent};})(),
+    rotFullHidden: document.getElementById('rotFull').classList.contains('hidden'),
+    errs: window.__errs || [],
+  };
+  if (!S) { out.err = 'no splendor'; return JSON.stringify(out); }
+  const cam = S.stage.camera;
+  const V = new cam.position.constructor();
+  let minX=1e9,maxX=-1e9,minY=1e9,maxY=-1e9;
+  for (let i=0;i<72;i++){
+    const a=i/72*Math.PI*2;
+    V.set(Math.sin(a)*6.73, 0, Math.cos(a)*6.73).project(cam);
+    const x=(V.x+1)/2, y=(1-V.y)/2;
+    if(x<minX)minX=x; if(x>maxX)maxX=x; if(y<minY)minY=y; if(y>maxY)maxY=y;
+  }
+  const r = S.stage.renderer.domElement.getBoundingClientRect();
+  const box = { x0:+(minX*r.width+r.left).toFixed(1), x1:+(maxX*r.width+r.left).toFixed(1),
+                y0:+(minY*r.height+r.top).toFixed(1),  y1:+(maxY*r.height+r.top).toFixed(1) };
+  const g = (id)=>{const e=document.getElementById(id); if(!e) return null; const b=e.getBoundingClientRect();
+    return {t:+b.top.toFixed(0), b:+b.bottom.toFixed(0), h:+b.height.toFixed(0), w:+b.width.toFixed(0)};};
+  out.box = box;
+  out.inside = box.x0 >= r.left-1 && box.x1 <= r.right+1 && box.y0 >= r.top-1 && box.y1 <= r.bottom+1;
+  out.canvas = {l:+r.left.toFixed(1), t:+r.top.toFixed(1), w:+r.width.toFixed(0), h:+r.height.toFixed(0)};
+  out.bar = g('actionbar');
+  out.overflowX = document.documentElement.scrollWidth > innerWidth;
+  out.dist = +cam.position.distanceTo(S.stage.controls.target).toFixed(2);
+  out.aspect = +cam.aspect.toFixed(3);
+  return JSON.stringify(out);
+})()
+✗ Evaluation error: TypeError: Failed to execute 'getComputedStyle' on 'Window': parameter 1 is not of type 'Element'.
+    at <anonymous>:4:20
+    at <anonymous>:44:3
+
+
+===== ⑦桌面截图 =====
+✓ Screenshot saved to C:\Users\18531\Desktop\璀璨宝石\tests\shot-desk-check.png
+
